@@ -1,20 +1,47 @@
+import { useEffect, useState } from "react";
 import { Box, Image, HStack } from "@chakra-ui/react";
+import { getPaintings } from "../api/paintingApi";
 
-const images = [
-    "/paintings/painting1.jpg",
-    "/paintings/painting2.jpg",
-    "/paintings/painting3.jpg",
-    "/paintings/painting4.jpg",
-    "/paintings/painting5.jpg",
-    "/paintings/painting6.jpg",
-    "/paintings/painting7.jpg",
-    "/paintings/painting8.jpg",
-];
+type Painting = {
+    imageUrls?: string[];
+};
 
 export default function Carousel() {
+    const [images, setImages] = useState<string[]>([]);
+
+    useEffect(() => {
+        let alive = true;
+
+        const loadImages = async () => {
+            try {
+                const paintings: Painting[] = await getPaintings();
+
+                if (!alive) return;
+
+                const urls = paintings
+                    .map((painting) => painting.imageUrls?.[0])
+                    .filter((url): url is string => Boolean(url))
+                    .slice(0, 8);
+
+                setImages(urls);
+            } catch (error) {
+                console.error("Failed to load carousel images", error);
+            }
+        };
+
+        loadImages();
+
+        return () => {
+            alive = false;
+        };
+    }, []);
+
+    if (images.length === 0) {
+        return null;
+    }
+
     return (
         <Box mt="120px" position="relative" overflow="hidden">
-
             {/* fades */}
             <Box
                 position="absolute"
@@ -45,7 +72,7 @@ export default function Carousel() {
             >
                 {[...images, ...images].map((src, i) => (
                     <Box
-                        key={i}
+                        key={`${src}-${i}`}
                         flex="0 0 auto"
                         cursor="pointer"
                         transition="all 0.35s ease"
@@ -65,6 +92,7 @@ export default function Carousel() {
                             objectFit="cover"
                             borderRadius="14px"
                             boxShadow="xl"
+                            loading="lazy"
                         />
                     </Box>
                 ))}
