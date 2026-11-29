@@ -61,7 +61,7 @@ export default function PaintingDetails() {
                 <Text
                     mb={6}
                     cursor="pointer"
-                    onClick={() => navigate(-1)}
+                    onClick={() => navigate("/gallery")}
                     opacity={0.6}
                     _hover={{ opacity: 1 }}
                 >
