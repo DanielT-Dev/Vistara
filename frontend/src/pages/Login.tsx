@@ -1,3 +1,4 @@
+
 import {
   Box,
   Button,
@@ -8,110 +9,171 @@ import {
   Spinner,
   useToast,
   Checkbox,
+  InputGroup,
+  InputRightElement,
+  Icon,
 } from "@chakra-ui/react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { keyframes } from "@emotion/react";
+import { FiAlertCircle, FiEye, FiEyeOff } from "react-icons/fi";
 import { useAuthForm } from "../hooks/useAuthForm";
 import { validateLogin } from "../utils/loginValidation";
 import { loginUser } from "../api/userApi";
-import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 import { useAppDispatch } from "../hooks/useAppDispatch";
 import { login } from "../store/authSlice";
 
-
 export default function Login() {
   const navigate = useNavigate();
-
   const toast = useToast();
 
   const [loggingIn, setLoggingIn] = useState(false);
-
   const [rememberMe, setRememberMe] = useState(false);
+  const [loginError, setLoginError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     email,
     setEmail,
     password,
     setPassword,
-    loading,
-    setLoading,
     errors,
     setErrors,
-    reset,
   } = useAuthForm();
 
   const dispatch = useAppDispatch();
 
-  const handleLogin = async () => {
-    const result = validateLogin(email, password);
+  const fadeIn = keyframes`
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  `;
 
-    setErrors(result);
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    setLoginError("");
 
-    if (Object.keys(result).length > 0) {
+    const normalizedEmail = value.trim();
+
+    if (!normalizedEmail) {
+      setErrors((prev) => ({ ...prev, email: "" }));
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    setErrors((prev) => ({
+      ...prev,
+      email: emailRegex.test(normalizedEmail)
+        ? ""
+        : "Please enter a valid email address.",
+    }));
+  };
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value);
+    setLoginError("");
+
+    if (errors.password) {
+      setErrors((prev) => ({
+        ...prev,
+        password: "",
+      }));
+    }
+  };
+
+  const handleLogin = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    if (loggingIn) return;
+
+    const normalizedEmail = email.trim();
+    const result = validateLogin(normalizedEmail, password);
+
+    setLoginError("");
+    setErrors(result);
+
+    if (Object.values(result).some(Boolean)) return;
+
+    setLoggingIn(true);
 
     try {
-      setLoading(true);
-
-
       const data = await loginUser(
-        email,
+        normalizedEmail,
         password,
         rememberMe
       );
 
       dispatch(login(data.user));
 
-      localStorage.setItem("token", data.token);
-
-      localStorage.setItem("token", data.token);
-
       toast({
         title: "Login successful",
-        description: `Welcome back ${data.user.username}!`,
         status: "success",
         duration: 2000,
         isClosable: true,
       });
 
-
-      setLoggingIn(true);
-
-
-      setTimeout(() => {
-        navigate("/gallery");
-      }, 1000);
-
-    } catch (err: any) {
-
-      toast({
-        title: "Login failed",
-        description: err.message,
-        status: "error",
-        duration: 3000,
-        isClosable: true,
-      });
-
-
+      setTimeout(() => navigate("/gallery"), 500);
+    } catch (error) {
+      setLoginError(
+        error instanceof Error
+          ? error.message
+          : "Login failed. Please try again."
+      );
     } finally {
-      setLoading(false);
+      setLoggingIn(false);
     }
   };
 
+  const inputStyles = (hasError: boolean) => ({
+    bg: hasError ? "red.50" : "white",
+    borderColor: hasError ? "red.400" : "gray.200",
+    borderRadius: "xl",
+    height: "52px",
+    fontSize: "md",
+    _hover: {
+      borderColor: hasError ? "red.400" : "purple.300",
+    },
+    _focus: {
+      borderColor: hasError ? "red.400" : "purple.400",
+      boxShadow: hasError
+        ? "0 0 0 2px rgba(245,101,101,0.2)"
+        : "0 0 0 2px rgba(159,122,234,0.3)",
+    },
+  });
+
+  const ErrorMessage = ({ message }: { message: string }) => (
+    <Text
+      mt={2}
+      fontSize="sm"
+      color="red.500"
+      display="flex"
+      alignItems="center"
+      gap={1}
+      role="alert"
+    >
+      <Icon as={FiAlertCircle} boxSize={3.5} />
+      {message}
+    </Text>
+  );
 
   return (
     <Box
       minH="100vh"
       display="flex"
-      alignItems="center"
+      alignItems="flex-start"
       justifyContent="center"
       position="relative"
       overflow="hidden"
       bgGradient="linear(to-br, gray.50, purple.50, blue.50)"
+      pt={{ base: 12, md: 20 }}
+      pb={8}
     >
-
       {/* Background glow effects */}
       <Box
         position="absolute"
@@ -135,15 +197,10 @@ export default function Login() {
         right="-100px"
       />
 
-
-
       {/* Login card */}
       <Box
-        width={{
-          base: "90%",
-          sm: "420px",
-        }}
-        p={10}
+        width={{ base: "92%", sm: "460px" }}
+        p={{ base: 7, sm: 12 }}
         bg="rgba(255,255,255,0.75)"
         backdropFilter="blur(20px)"
         borderRadius="3xl"
@@ -151,193 +208,209 @@ export default function Login() {
         borderColor="gray.200"
         boxShadow="0 20px 60px rgba(0,0,0,0.12)"
       >
+        <form onSubmit={handleLogin}>
+          <VStack spacing={6} align="stretch">
+            <Heading
+              textAlign="center"
+              fontSize="3xl"
+              color="gray.800"
+              fontWeight="700"
+            >
+              Welcome Back
+            </Heading>
 
-        <VStack
-          spacing={5}
-          align="stretch"
-        >
+            <Text textAlign="center" color="gray.500" fontSize="sm">
+              Continue your digital museum journey
+            </Text>
 
-          {
-            loggingIn ? (
-
-              <VStack
-                spacing={5}
-                py={8}
+            {/* Server login error */}
+            {loginError && (
+              <Box
+                p={4}
+                bg="red.50"
+                border="1px solid"
+                borderColor="red.200"
+                borderRadius="xl"
               >
+                <Text
+                  fontSize="sm"
+                  color="red.600"
+                  display="flex"
+                  alignItems="center"
+                  gap={2}
+                  role="alert"
+                >
+                  <Icon as={FiAlertCircle} boxSize={4} />
+                  {loginError}
+                </Text>
+              </Box>
+            )}
 
-                <Spinner
-                  size="xl"
-                  thickness="4px"
-                  speed="0.8s"
-                  color="purple.500"
+            {/* Email */}
+            <Box>
+              <InputGroup>
+                <Input
+                  placeholder="Email address"
+                  type="email"
+                  value={email}
+                  onChange={(e) => handleEmailChange(e.target.value)}
+                  autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  {...inputStyles(!!errors.email)}
                 />
 
-                <Heading
-                  textAlign="center"
-                  fontSize="2xl"
-                  color="gray.800"
-                >
-                  Welcome back!
-                </Heading>
+                {errors.email && (
+                  <InputRightElement height="52px">
+                    <Icon as={FiAlertCircle} color="red.500" />
+                  </InputRightElement>
+                )}
+              </InputGroup>
 
+              {errors.email && (
+                <ErrorMessage message={errors.email} />
+              )}
+            </Box>
 
-                <Text
-                  textAlign="center"
-                  color="gray.500"
-                >
-                  Taking you to the gallery...
-                </Text>
+            {/* Password */}
+            <Box>
+              <InputGroup>
+                <Input
+                  placeholder="Password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => handlePasswordChange(e.target.value)}
+                  autoComplete="current-password"
+                  aria-invalid={!!errors.password}
+                  pr="100px"
+                  {...inputStyles(!!errors.password)}
+                />
 
-              </VStack>
-
-            ) : (
-
-              <>
-                <Heading
-                  textAlign="center"
-                  fontSize="3xl"
-                  color="gray.800"
-                  fontWeight="700"
-                >
-                  Welcome Back
-                </Heading>
-
-
-                <Text
-                  textAlign="center"
-                  color="gray.500"
-                  fontSize="sm"
-                >
-                  Continue your digital museum journey
-                </Text>
-
-
-
-                {/* Email */}
-                <Box>
-                  <Input
-                    placeholder="Email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    bg="white"
-                    borderColor="gray.200"
-                    borderRadius="xl"
-                    height="48px"
+                <InputRightElement width="100px" height="52px">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    color="gray.500"
+                    fontSize="xs"
+                    onClick={() => setShowPassword(!showPassword)}
                     _hover={{
-                      borderColor: "purple.300",
+                      color: "purple.600",
+                      bg: "purple.50",
                     }}
-                    _focus={{
-                      borderColor: "purple.400",
-                      boxShadow:
-                        "0 0 0 2px rgba(159,122,234,0.3)",
-                    }}
-                  />
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    <Icon
+                      as={showPassword ? FiEyeOff : FiEye}
+                      boxSize={4}
+                      mr={1}
+                    />
+                    {showPassword ? "Hide" : "Show"}
+                  </Button>
+                </InputRightElement>
+              </InputGroup>
 
-                  {errors.email && (
-                    <Text
-                      mt={1}
-                      fontSize="sm"
-                      color="red.500"
-                    >
-                      {errors.email}
-                    </Text>
-                  )}
-                </Box>
+              {errors.password && (
+                <ErrorMessage message={errors.password} />
+              )}
+            </Box>
 
-
-
-                {/* Password */}
-                <Box>
-                  <Input
-                    placeholder="Password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    bg="white"
-                    borderColor="gray.200"
-                    borderRadius="xl"
-                    height="48px"
-                    _hover={{
-                      borderColor: "purple.300",
-                    }}
-                    _focus={{
-                      borderColor: "purple.400",
-                      boxShadow:
-                        "0 0 0 2px rgba(159,122,234,0.3)",
-                    }}
-                  />
-
-                  {errors.password && (
-                    <Text
-                      mt={1}
-                      fontSize="sm"
-                      color="red.500"
-                    >
-                      {errors.password}
-                    </Text>
-                  )}
-                </Box>
-
+            {/* Remember me */}
+            <Box
+              px={5}
+              py={4}
+              bg="rgba(128,90,213,0.045)"
+              border="1px solid"
+              borderColor={rememberMe ? "purple.200" : "gray.200"}
+              borderRadius="xl"
+              transition="all 0.2s"
+              _hover={{ borderColor: "purple.200" }}
+            >
+              <VStack align="start" spacing={2}>
                 <Checkbox
                   isChecked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                   colorScheme="purple"
-                  size="sm"
+                  size="lg"
+                  fontWeight="600"
+                  color="gray.700"
+                  spacing={3}
                 >
                   Remember me
                 </Checkbox>
 
-                <Button
-                  mt={3}
-                  height="50px"
-                  borderRadius="xl"
-                  color="white"
-                  bgGradient="linear(to-r, purple.500, blue.500)"
-                  onClick={handleLogin}
-                  isLoading={loading}
-                  fontSize="md"
-                  boxShadow="0 10px 25px rgba(128,90,213,0.25)"
-                  transition="all 0.25s"
-                  _hover={{
-                    transform: "translateY(-2px)",
-                    boxShadow:
-                      "0 15px 35px rgba(128,90,213,0.35)",
-                  }}
-                >
-                  Login
-                </Button>
-
-
-
-                <Text
-                  textAlign="center"
-                  fontSize="sm"
-                  color="gray.500"
-                >
-                  No account?{" "}
-
-                  <Link
-                    to="/signup"
-                    style={{
-                      color: "#805AD5",
-                      fontWeight: "600",
-                    }}
-                  >
-                    Sign up
-                  </Link>
-
+                <Text fontSize="sm" color="gray.500" pl={8}>
+                  Stay signed in on this device.
                 </Text>
-              </>
+              </VStack>
+            </Box>
 
-            )
+            {/* Login button */}
+            <Button
+              type="submit"
+              mt={1}
+              height="54px"
+              minHeight="54px"
+              borderRadius="xl"
+              color="white"
+              bgGradient="linear(to-r, purple.500, blue.500)"
+              isDisabled={loggingIn}
+              fontSize="md"
+              boxShadow="0 10px 25px rgba(128,90,213,0.25)"
+              transition="background 0.25s ease, box-shadow 0.25s ease"
+              _hover={{
+                boxShadow: "0 15px 35px rgba(128,90,213,0.35)",
+              }}
+              _disabled={{
+                opacity: 0.85,
+                cursor: "not-allowed",
+              }}
+            >
+              <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                width="150px"
+              >
+                {loggingIn ? (
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    gap={2}
+                    animation={`${fadeIn} 0.25s ease`}
+                  >
+                    <Spinner
+                      size="sm"
+                      thickness="2px"
+                      speed="0.8s"
+                      color="white"
+                    />
+                    Logging in...
+                  </Box>
+                ) : (
+                  <Box animation={`${fadeIn} 0.2s ease`}>
+                    Login
+                  </Box>
+                )}
+              </Box>
+            </Button>
 
-          }
-
-        </VStack>
-
+            <Text textAlign="center" fontSize="sm" color="gray.500">
+              No account?{" "}
+              <Link
+                to="/signup"
+                style={{
+                  color: "#805AD5",
+                  fontWeight: "600",
+                }}
+              >
+                Sign up
+              </Link>
+            </Text>
+          </VStack>
+        </form>
       </Box>
-
     </Box>
   );
 }
