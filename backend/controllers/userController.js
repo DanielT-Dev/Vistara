@@ -169,59 +169,30 @@ const createUser = async (req, res) => {
 // LOGIN user
 const loginUser = async (req, res) => {
     try {
+        const { email, password, rememberMe } = req.body;
 
-        const {
-            email,
-            password,
-        } = req.body;
+        logger.info("User login attempt", { email });
 
-
-
-        logger.info("User login attempt", {
-            email,
-        });
-
-
-
-        const user = await User.findOne({
-            email,
-        });
-
-
+        const user = await User.findOne({ email });
 
         if (!user) {
-            logger.warn("Login failed - user not found", {
-                email,
-            });
-
-
             return res.status(401).json({
                 message: "Invalid email or password",
             });
         }
-
-
 
         const passwordMatch = await bcrypt.compare(
             password,
             user.password
         );
 
-
-
         if (!passwordMatch) {
-
-            logger.warn("Login failed - incorrect password", {
-                email,
-            });
-
-
             return res.status(401).json({
                 message: "Invalid email or password",
             });
         }
 
-
+        const expiresIn = rememberMe ? "30d" : "1d";
 
         const token = jwt.sign(
             {
@@ -230,22 +201,29 @@ const loginUser = async (req, res) => {
                 email: user.email,
             },
             process.env.JWT_SECRET,
-            {
-                expiresIn: "7d",
-            }
+            { expiresIn }
         );
 
+        const cookieOptions = {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+        };
 
+        if (rememberMe) {
+            cookieOptions.maxAge = 30 * 24 * 60 * 60 * 1000;
+        }
+
+        res.cookie("token", token, cookieOptions);
 
         logger.info("Login successful", {
             userId: user._id,
+            rememberMe: !!rememberMe,
         });
-
-
 
         res.json({
             message: "Login successful",
-            token,
             user: {
                 id: user._id,
                 username: user.username,
@@ -253,19 +231,56 @@ const loginUser = async (req, res) => {
             },
         });
 
-
-
     } catch (err) {
-
-        logger.error("Login failed", {
-            error: err,
-        });
-
+        logger.error("Login failed", { error: err });
 
         res.status(500).json({
             message: "Server error",
         });
     }
+};
+
+const getCurrentUser = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id)
+            .select("-password");
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User no longer exists",
+            });
+        }
+
+        res.json({
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email,
+            },
+        });
+
+    } catch (err) {
+        logger.error("Failed to restore session", {
+            error: err,
+        });
+
+        res.status(500).json({
+            message: "Server error",
+        });
+    }
+};
+
+const logoutUser = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+    });
+
+    res.json({
+        message: "Logout successful",
+    });
 };
 
 // UPDATE user
@@ -340,13 +355,13 @@ const deleteUser = async (req, res) => {
     }
 };
 
-
-
 module.exports = {
     getUsers,
     getUserById,
     createUser,
     loginUser,
+    getCurrentUser,
+    logoutUser,
     updateUser,
-    deleteUser
+    deleteUser,
 };

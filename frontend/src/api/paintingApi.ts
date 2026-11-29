@@ -1,9 +1,6 @@
 const API_URL = "http://localhost:5000/api/paintings";
 
-// -----------------------------------------------------------------------------
-// GET ALL PAINTINGS (with optional category + search filter)
-// -----------------------------------------------------------------------------
-
+// GET ALL PAINTINGS
 export async function getPaintings(category?: string, search?: string) {
     const params = new URLSearchParams();
 
@@ -12,7 +9,9 @@ export async function getPaintings(category?: string, search?: string) {
 
     const url = `${API_URL}?${params.toString()}`;
 
-    const res = await fetch(url);
+    const res = await fetch(url, {
+        credentials: "include",
+    });
 
     if (!res.ok) {
         throw new Error("Failed to fetch paintings");
@@ -21,12 +20,11 @@ export async function getPaintings(category?: string, search?: string) {
     return res.json();
 }
 
-// -----------------------------------------------------------------------------
 // GET SINGLE PAINTING BY ID
-// -----------------------------------------------------------------------------
-
 export async function getPaintingById(id: string) {
-    const res = await fetch(`${API_URL}/${id}`);
+    const res = await fetch(`${API_URL}/${id}`, {
+        credentials: "include",
+    });
 
     if (!res.ok) {
         throw new Error("Painting not found");

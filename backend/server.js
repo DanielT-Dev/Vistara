@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const path = require("path");
+const cookieParser = require("cookie-parser");
 
 const logger = require("./utils/logger");
 const requestLogger = require("./middleware/requestLogger");
@@ -17,8 +18,13 @@ const app = express();
 // Middleware
 // -----------------------------------------------------------------------------
 
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+}));
+
 app.use(express.json());
+app.use(cookieParser());
 app.use(requestLogger);
 
 // -----------------------------------------------------------------------------
@@ -43,60 +49,6 @@ app.use("/api", apiRoutes);
 // -----------------------------------------------------------------------------
 
 app.use(express.static(path.join(__dirname)));
-
-// -----------------------------------------------------------------------------
-// Fake authentication (temporary)
-// -----------------------------------------------------------------------------
-
-const users = [];
-
-app.post("/api/signup", (req, res) => {
-  const { email, password } = req.body;
-
-  logger.info(`Signup attempt: ${email}`);
-
-  const exists = users.find((u) => u.email === email);
-
-  if (exists) {
-    logger.warn(`Signup failed - user already exists: ${email}`);
-
-    return res.status(400).json({
-      message: "User already exists",
-    });
-  }
-
-  users.push({ email, password });
-
-  logger.info(`User created: ${email}`);
-
-  res.json({
-    message: "User created",
-  });
-});
-
-app.post("/api/login", (req, res) => {
-  const { email, password } = req.body;
-
-  logger.info(`Login attempt: ${email}`);
-
-  const user = users.find(
-    (u) => u.email === email && u.password === password
-  );
-
-  if (!user) {
-    logger.warn(`Login failed: ${email}`);
-
-    return res.status(401).json({
-      message: "Invalid credentials",
-    });
-  }
-
-  logger.info(`Login successful: ${email}`);
-
-  res.json({
-    message: "Login successful",
-  });
-});
 
 // -----------------------------------------------------------------------------
 // Global error handler

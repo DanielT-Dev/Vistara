@@ -1,11 +1,11 @@
+
 const API_URL = "http://localhost:5000/api/users";
 
-// -----------------------------------------------------------------------------
 // GET ALL USERS
-// -----------------------------------------------------------------------------
-
 export async function getUsers() {
-    const res = await fetch(API_URL);
+    const res = await fetch(API_URL, {
+        credentials: "include",
+    });
 
     if (!res.ok) {
         throw new Error("Failed to fetch users");
@@ -14,12 +14,11 @@ export async function getUsers() {
     return res.json();
 }
 
-// -----------------------------------------------------------------------------
-// GET SINGLE USER BY ID
-// -----------------------------------------------------------------------------
-
+// GET SINGLE USER
 export async function getUserById(id: string) {
-    const res = await fetch(`${API_URL}/${id}`);
+    const res = await fetch(`${API_URL}/${id}`, {
+        credentials: "include",
+    });
 
     if (!res.ok) {
         throw new Error("User not found");
@@ -28,10 +27,7 @@ export async function getUserById(id: string) {
     return res.json();
 }
 
-// -----------------------------------------------------------------------------
 // CREATE USER
-// -----------------------------------------------------------------------------
-
 export async function createUser(
     username: string,
     email: string,
@@ -39,6 +35,7 @@ export async function createUser(
 ) {
     const res = await fetch(API_URL, {
         method: "POST",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json",
         },
@@ -49,21 +46,16 @@ export async function createUser(
         }),
     });
 
-    if (!res.ok) {
-        const data = await res.json();
+    const data = await res.json();
 
-        throw new Error(
-            data.message || "Failed to create user"
-        );
+    if (!res.ok) {
+        throw new Error(data.message || "Failed to create user");
     }
 
-    return res.json();
+    return data;
 }
 
-// -----------------------------------------------------------------------------
 // UPDATE USER
-// -----------------------------------------------------------------------------
-
 export async function updateUser(
     id: string,
     username?: string,
@@ -72,6 +64,7 @@ export async function updateUser(
 ) {
     const res = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json",
         },
@@ -82,62 +75,83 @@ export async function updateUser(
         }),
     });
 
-    if (!res.ok) {
-        const data = await res.json();
+    const data = await res.json();
 
-        throw new Error(
-            data.message || "Failed to update user"
-        );
+    if (!res.ok) {
+        throw new Error(data.message || "Failed to update user");
     }
 
-    return res.json();
+    return data;
 }
 
-// -----------------------------------------------------------------------------
 // DELETE USER
-// -----------------------------------------------------------------------------
-
 export async function deleteUser(id: string) {
     const res = await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
+        credentials: "include",
     });
 
-    if (!res.ok) {
-        const data = await res.json();
+    const data = await res.json();
 
-        throw new Error(
-            data.message || "Failed to delete user"
-        );
+    if (!res.ok) {
+        throw new Error(data.message || "Failed to delete user");
     }
 
-    return res.json();
+    return data;
 }
 
-// -----------------------------------------------------------------------------
 // LOGIN USER
-// -----------------------------------------------------------------------------
-
 export async function loginUser(
     email: string,
-    password: string
+    password: string,
+    rememberMe: boolean
 ) {
     const res = await fetch(`${API_URL}/login`, {
         method: "POST",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
             email,
             password,
+            rememberMe,
         }),
     });
 
     const data = await res.json();
 
     if (!res.ok) {
-        throw new Error(
-            data.message || "Login failed"
-        );
+        throw new Error(data.message || "Login failed");
+    }
+
+    return data;
+}
+
+// RESTORE CURRENT SESSION
+export async function getCurrentUser() {
+    const res = await fetch(`${API_URL}/me`, {
+        credentials: "include",
+    });
+
+    if (!res.ok) {
+        throw new Error("No active session");
+    }
+
+    return res.json();
+}
+
+// LOGOUT USER
+export async function logoutUser() {
+    const res = await fetch(`${API_URL}/logout`, {
+        method: "POST",
+        credentials: "include",
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.message || "Logout failed");
     }
 
     return data;

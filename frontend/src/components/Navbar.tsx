@@ -33,6 +33,7 @@ import { useRef } from "react";
 
 import { useAppSelector, useAppDispatch } from "../hooks/useAppDispatch";
 import { logout } from "../store/authSlice";
+import { logoutUser } from "../api/userApi";
 
 export default function Navbar() {
 
@@ -58,11 +59,19 @@ export default function Navbar() {
 
     const dispatch = useAppDispatch();
 
-    const handleLogout = () => {
-        dispatch(logout());
-        onLogoutClose();
-        onClose();
-        navigate("/login");
+    const handleLogout = async () => {
+        try {
+            await logoutUser();
+
+            dispatch(logout());
+            onLogoutClose();
+            onClose();
+
+            navigate("/login");
+
+        } catch (err) {
+            console.error("Logout failed:", err);
+        }
     };
 
     const navItems = [

@@ -7,6 +7,7 @@ import {
   Text,
   Spinner,
   useToast,
+  Checkbox,
 } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 import { useAuthForm } from "../hooks/useAuthForm";
@@ -17,12 +18,15 @@ import { useState } from "react";
 import { useAppDispatch } from "../hooks/useAppDispatch";
 import { login } from "../store/authSlice";
 
+
 export default function Login() {
   const navigate = useNavigate();
 
   const toast = useToast();
 
   const [loggingIn, setLoggingIn] = useState(false);
+
+  const [rememberMe, setRememberMe] = useState(false);
 
   const {
     email,
@@ -54,17 +58,14 @@ export default function Login() {
 
       const data = await loginUser(
         email,
-        password
+        password,
+        rememberMe
       );
 
+      dispatch(login(data.user));
 
-      dispatch(
-        login({
-          user: data.user,
-          token: data.token,
-        })
-      );
-      
+      localStorage.setItem("token", data.token);
+
       localStorage.setItem("token", data.token);
 
       toast({
@@ -278,7 +279,14 @@ export default function Login() {
                   )}
                 </Box>
 
-
+                <Checkbox
+                  isChecked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  colorScheme="purple"
+                  size="sm"
+                >
+                  Remember me
+                </Checkbox>
 
                 <Button
                   mt={3}

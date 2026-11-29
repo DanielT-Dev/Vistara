@@ -2315,3 +2315,303 @@ CastError: Cast to [ObjectId] failed for value "[\n' +
 [2026-08-25 18:08:22] INFO: ✅ Done building relationships
 [2026-08-25 18:08:32] INFO: 📊 Exporting graph...
 [2026-08-25 18:08:32] INFO: ✅ graph.json exported
+[2026-11-29 17:50:28] INFO: Connected to MongoDB
+[2026-11-29 17:50:28] INFO: Server running on http://localhost:5000
+[2026-11-29 17:51:12] INFO: Fetching all categories
+[2026-11-29 17:51:12] INFO: Fetching paintings {}
+[2026-11-29 17:51:12] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:51:12] INFO: GET /api/categories [32m200[39m 46ms {"meta":{}}
+[2026-11-29 17:51:12] INFO: Fetching all categories
+[2026-11-29 17:51:12] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:51:12] INFO: GET /api/categories [36m304[39m 31ms {"meta":{}}
+[2026-11-29 17:51:12] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:12] INFO: GET /api/paintings? [32m200[39m 141ms {"meta":{}}
+[2026-11-29 17:51:12] INFO: Fetching paintings {}
+[2026-11-29 17:51:12] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:12] INFO: GET /api/paintings? [36m304[39m 115ms {"meta":{}}
+[2026-11-29 17:51:16] INFO: Fetching paintings {"category":"history"}
+[2026-11-29 17:51:16] INFO: Paintings fetched successfully {"count":8}
+[2026-11-29 17:51:16] INFO: GET /api/paintings?category=history [32m200[39m 152ms {"meta":{}}
+[2026-11-29 17:51:18] INFO: Fetching paintings {"category":"neoclassicism"}
+[2026-11-29 17:51:18] INFO: Paintings fetched successfully {"count":5}
+[2026-11-29 17:51:18] INFO: GET /api/paintings?category=neoclassicism [32m200[39m 115ms {"meta":{}}
+[2026-11-29 17:51:18] INFO: Fetching paintings {"category":"philosophy"}
+[2026-11-29 17:51:19] INFO: Paintings fetched successfully {"count":1}
+[2026-11-29 17:51:19] INFO: GET /api/paintings?category=philosophy [32m200[39m 81ms {"meta":{}}
+[2026-11-29 17:51:19] INFO: Fetching paintings {"category":"realism"}
+[2026-11-29 17:51:19] INFO: Paintings fetched successfully {"count":3}
+[2026-11-29 17:51:19] INFO: GET /api/paintings?category=realism [32m200[39m 95ms {"meta":{}}
+[2026-11-29 17:51:19] INFO: Fetching paintings {"category":"religion"}
+[2026-11-29 17:51:19] INFO: Paintings fetched successfully {"count":5}
+[2026-11-29 17:51:19] INFO: GET /api/paintings?category=religion [32m200[39m 85ms {"meta":{}}
+[2026-11-29 17:51:20] INFO: Fetching paintings {"category":"romanticism"}
+[2026-11-29 17:51:20] INFO: Paintings fetched successfully {"count":7}
+[2026-11-29 17:51:20] INFO: GET /api/paintings?category=romanticism [32m200[39m 112ms {"meta":{}}
+[2026-11-29 17:51:20] INFO: Fetching paintings {"category":"symbolism"}
+[2026-11-29 17:51:20] INFO: Paintings fetched successfully {"count":4}
+[2026-11-29 17:51:20] INFO: GET /api/paintings?category=symbolism [32m200[39m 80ms {"meta":{}}
+[2026-11-29 17:51:22] INFO: Fetching paintings {}
+[2026-11-29 17:51:22] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:22] INFO: GET /api/paintings? [36m304[39m 172ms {"meta":{}}
+[2026-11-29 17:51:25] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:51:25] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:51:25] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [32m200[39m 122ms {"meta":{}}
+[2026-11-29 17:51:25] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:51:25] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:51:25] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [36m304[39m 105ms {"meta":{}}
+[2026-11-29 17:51:36] INFO: Fetching paintings {}
+[2026-11-29 17:51:36] INFO: Fetching all categories
+[2026-11-29 17:51:36] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:51:36] INFO: GET /api/categories [36m304[39m 35ms {"meta":{}}
+[2026-11-29 17:51:36] INFO: Fetching all categories
+[2026-11-29 17:51:36] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:51:36] INFO: GET /api/categories [36m304[39m 28ms {"meta":{}}
+[2026-11-29 17:51:36] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:36] INFO: GET /api/paintings? [36m304[39m 126ms {"meta":{}}
+[2026-11-29 17:51:36] INFO: Fetching paintings {}
+[2026-11-29 17:51:37] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:37] INFO: GET /api/paintings? [36m304[39m 114ms {"meta":{}}
+[2026-11-29 17:51:45] INFO: Fetching paintings {"search":"daniel"}
+[2026-11-29 17:51:45] INFO: Paintings fetched successfully {"count":1}
+[2026-11-29 17:51:45] INFO: GET /api/paintings?search=daniel [32m200[39m 54ms {"meta":{}}
+[2026-11-29 17:51:50] INFO: Fetching paintings {}
+[2026-11-29 17:51:50] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:50] INFO: GET /api/paintings? [36m304[39m 122ms {"meta":{}}
+[2026-11-29 17:51:54] INFO: Fetching paintings {"search":"french"}
+[2026-11-29 17:51:54] INFO: Paintings fetched successfully {"count":6}
+[2026-11-29 17:51:54] INFO: GET /api/paintings?search=french [32m200[39m 80ms {"meta":{}}
+[2026-11-29 17:51:54] INFO: Fetching paintings {"search":"frenc"}
+[2026-11-29 17:51:54] INFO: Paintings fetched successfully {"count":6}
+[2026-11-29 17:51:54] INFO: GET /api/paintings?search=frenc [32m200[39m 83ms {"meta":{}}
+[2026-11-29 17:51:55] INFO: Fetching paintings {}
+[2026-11-29 17:51:55] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:51:55] INFO: GET /api/paintings? [36m304[39m 118ms {"meta":{}}
+[2026-11-29 17:51:57] INFO: Fetching paintings {"search":"19"}
+[2026-11-29 17:51:57] INFO: Paintings fetched successfully {"count":3}
+[2026-11-29 17:51:57] INFO: GET /api/paintings?search=19 [32m200[39m 55ms {"meta":{}}
+[2026-11-29 17:51:58] INFO: Fetching paintings {"search":"1"}
+[2026-11-29 17:51:58] INFO: Paintings fetched successfully {"count":22}
+[2026-11-29 17:51:58] INFO: GET /api/paintings?search=1 [32m200[39m 111ms {"meta":{}}
+[2026-11-29 17:51:59] INFO: Fetching paintings {"search":"18"}
+[2026-11-29 17:51:59] INFO: Paintings fetched successfully {"count":11}
+[2026-11-29 17:51:59] INFO: GET /api/paintings?search=18 [32m200[39m 103ms {"meta":{}}
+[2026-11-29 17:52:00] INFO: Fetching paintings {}
+[2026-11-29 17:52:00] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:52:00] INFO: GET /api/paintings? [36m304[39m 111ms {"meta":{}}
+[2026-11-29 17:52:07] INFO: Fetching paintings {"search":"delac"}
+[2026-11-29 17:52:07] INFO: Paintings fetched successfully {"count":1}
+[2026-11-29 17:52:07] INFO: GET /api/paintings?search=delac [32m200[39m 60ms {"meta":{}}
+[2026-11-29 17:52:08] INFO: Fetching paintings {"search":"dela"}
+[2026-11-29 17:52:08] INFO: Paintings fetched successfully {"count":1}
+[2026-11-29 17:52:08] INFO: GET /api/paintings?search=dela [32m200[39m 59ms {"meta":{}}
+[2026-11-29 17:52:08] INFO: Fetching paintings {}
+[2026-11-29 17:52:08] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:52:08] INFO: GET /api/paintings? [36m304[39m 145ms {"meta":{}}
+[2026-11-29 17:52:09] INFO: Fetching paintings {"search":"d"}
+[2026-11-29 17:52:09] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:52:09] INFO: GET /api/paintings?search=d [32m200[39m 137ms {"meta":{}}
+[2026-11-29 17:52:11] INFO: Fetching paintings {"search":"del"}
+[2026-11-29 17:52:11] INFO: Paintings fetched successfully {"count":13}
+[2026-11-29 17:52:11] INFO: GET /api/paintings?search=del [32m200[39m 103ms {"meta":{}}
+[2026-11-29 17:52:17] INFO: Fetching paintings {"search":"delacroix"}
+[2026-11-29 17:52:17] INFO: Paintings fetched successfully {"count":1}
+[2026-11-29 17:52:17] INFO: GET /api/paintings?search=delacroix [32m200[39m 66ms {"meta":{}}
+[2026-11-29 17:52:21] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:52:21] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:52:21] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [32m200[39m 84ms {"meta":{}}
+[2026-11-29 17:52:21] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:52:21] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:52:21] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 83ms {"meta":{}}
+[2026-11-29 17:52:37] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:52:37] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:52:37] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [36m304[39m 86ms {"meta":{}}
+[2026-11-29 17:52:37] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:52:37] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:52:37] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [36m304[39m 107ms {"meta":{}}
+[2026-11-29 17:52:40] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:52:40] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:52:40] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 84ms {"meta":{}}
+[2026-11-29 17:52:40] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:52:40] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:52:40] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 103ms {"meta":{}}
+[2026-11-29 17:52:42] INFO: Fetching all categories
+[2026-11-29 17:52:42] INFO: Fetching paintings {}
+[2026-11-29 17:52:42] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:52:42] INFO: GET /api/categories [36m304[39m 26ms {"meta":{}}
+[2026-11-29 17:52:42] INFO: Fetching all categories
+[2026-11-29 17:52:42] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:52:42] INFO: GET /api/categories [36m304[39m 26ms {"meta":{}}
+[2026-11-29 17:52:42] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:52:42] INFO: GET /api/paintings? [36m304[39m 115ms {"meta":{}}
+[2026-11-29 17:52:42] INFO: Fetching paintings {}
+[2026-11-29 17:52:42] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:52:42] INFO: GET /api/paintings? [36m304[39m 89ms {"meta":{}}
+[2026-11-29 17:53:29] INFO: Fetching all categories
+[2026-11-29 17:53:29] INFO: Fetching paintings {}
+[2026-11-29 17:53:29] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:29] INFO: GET /api/categories [36m304[39m 30ms {"meta":{}}
+[2026-11-29 17:53:29] INFO: Fetching all categories
+[2026-11-29 17:53:29] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:29] INFO: GET /api/categories [36m304[39m 30ms {"meta":{}}
+[2026-11-29 17:53:29] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:29] INFO: GET /api/paintings? [36m304[39m 114ms {"meta":{}}
+[2026-11-29 17:53:29] INFO: Fetching paintings {}
+[2026-11-29 17:53:29] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:29] INFO: GET /api/paintings? [36m304[39m 99ms {"meta":{}}
+[2026-11-29 17:53:31] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:53:31] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:53:31] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [36m304[39m 90ms {"meta":{}}
+[2026-11-29 17:53:31] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655468"}
+[2026-11-29 17:53:31] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655468","title":"Wanderer above the Sea of Fog","relatedCount":8}
+[2026-11-29 17:53:31] INFO: GET /api/paintings/6a8daf8d5beef81d2b655468 [36m304[39m 87ms {"meta":{}}
+[2026-11-29 17:53:34] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:53:34] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:53:34] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 87ms {"meta":{}}
+[2026-11-29 17:53:34] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:53:34] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:53:34] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 89ms {"meta":{}}
+[2026-11-29 17:53:37] INFO: Fetching all categories
+[2026-11-29 17:53:37] INFO: Fetching paintings {}
+[2026-11-29 17:53:37] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:37] INFO: GET /api/categories [36m304[39m 36ms {"meta":{}}
+[2026-11-29 17:53:37] INFO: Fetching all categories
+[2026-11-29 17:53:37] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:37] INFO: GET /api/categories [36m304[39m 34ms {"meta":{}}
+[2026-11-29 17:53:37] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:37] INFO: GET /api/paintings? [36m304[39m 116ms {"meta":{}}
+[2026-11-29 17:53:37] INFO: Fetching paintings {}
+[2026-11-29 17:53:37] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:37] INFO: GET /api/paintings? [36m304[39m 114ms {"meta":{}}
+[2026-11-29 17:53:46] INFO: User login attempt {"email":"daniel@email.com"}
+[2026-11-29 17:53:46] INFO: Login successful {"userId":"6a569e7ac1a855b377fa02b9"}
+[2026-11-29 17:53:46] INFO: POST /api/users/login [32m200[39m 121ms {"meta":{}}
+[2026-11-29 17:53:47] INFO: Fetching all categories
+[2026-11-29 17:53:47] INFO: Fetching paintings {}
+[2026-11-29 17:53:47] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:47] INFO: GET /api/categories [36m304[39m 28ms {"meta":{}}
+[2026-11-29 17:53:47] INFO: Fetching all categories
+[2026-11-29 17:53:48] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:53:48] INFO: GET /api/categories [36m304[39m 35ms {"meta":{}}
+[2026-11-29 17:53:48] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:48] INFO: GET /api/paintings? [36m304[39m 153ms {"meta":{}}
+[2026-11-29 17:53:48] INFO: Fetching paintings {}
+[2026-11-29 17:53:48] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:53:48] INFO: GET /api/paintings? [36m304[39m 101ms {"meta":{}}
+[2026-11-29 17:56:03] INFO: Fetching paintings {"category":"history"}
+[2026-11-29 17:56:03] INFO: Paintings fetched successfully {"count":8}
+[2026-11-29 17:56:03] INFO: GET /api/paintings?category=history [36m304[39m 116ms {"meta":{}}
+[2026-11-29 17:56:03] INFO: Fetching paintings {"category":"neoclassicism"}
+[2026-11-29 17:56:03] INFO: Paintings fetched successfully {"count":5}
+[2026-11-29 17:56:03] INFO: GET /api/paintings?category=neoclassicism [36m304[39m 93ms {"meta":{}}
+[2026-11-29 17:56:04] INFO: Fetching paintings {}
+[2026-11-29 17:56:04] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:04] INFO: GET /api/paintings? [36m304[39m 112ms {"meta":{}}
+[2026-11-29 17:56:07] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b65545a"}
+[2026-11-29 17:56:07] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b65545a","title":"The Death of Socrates","relatedCount":8}
+[2026-11-29 17:56:07] INFO: GET /api/paintings/6a8daf8d5beef81d2b65545a [32m200[39m 89ms {"meta":{}}
+[2026-11-29 17:56:07] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b65545a"}
+[2026-11-29 17:56:07] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b65545a","title":"The Death of Socrates","relatedCount":8}
+[2026-11-29 17:56:07] INFO: GET /api/paintings/6a8daf8d5beef81d2b65545a [36m304[39m 86ms {"meta":{}}
+[2026-11-29 17:56:12] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:56:12] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:56:12] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 92ms {"meta":{}}
+[2026-11-29 17:56:12] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655466"}
+[2026-11-29 17:56:12] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655466","title":"Liberty Leading the People","relatedCount":8}
+[2026-11-29 17:56:12] INFO: GET /api/paintings/6a8daf8d5beef81d2b655466 [36m304[39m 87ms {"meta":{}}
+[2026-11-29 17:56:18] INFO: Fetching all categories
+[2026-11-29 17:56:18] INFO: Fetching paintings {}
+[2026-11-29 17:56:18] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:18] INFO: GET /api/categories [36m304[39m 29ms {"meta":{}}
+[2026-11-29 17:56:18] INFO: Fetching all categories
+[2026-11-29 17:56:18] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:18] INFO: GET /api/categories [36m304[39m 26ms {"meta":{}}
+[2026-11-29 17:56:19] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:19] INFO: GET /api/paintings? [36m304[39m 119ms {"meta":{}}
+[2026-11-29 17:56:19] INFO: Fetching paintings {}
+[2026-11-29 17:56:19] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:19] INFO: GET /api/paintings? [36m304[39m 66ms {"meta":{}}
+[2026-11-29 17:56:21] INFO: GET /graph.json [32m200[39m 6ms {"meta":{}}
+[2026-11-29 17:56:21] INFO: GET /graph.json [36m304[39m 1ms {"meta":{}}
+[2026-11-29 17:56:25] INFO: Fetching all categories
+[2026-11-29 17:56:25] INFO: Fetching paintings {}
+[2026-11-29 17:56:25] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:25] INFO: GET /api/categories [36m304[39m 34ms {"meta":{}}
+[2026-11-29 17:56:25] INFO: Fetching all categories
+[2026-11-29 17:56:25] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:25] INFO: GET /api/categories [36m304[39m 37ms {"meta":{}}
+[2026-11-29 17:56:25] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:25] INFO: GET /api/paintings? [36m304[39m 159ms {"meta":{}}
+[2026-11-29 17:56:25] INFO: Fetching paintings {}
+[2026-11-29 17:56:25] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:25] INFO: GET /api/paintings? [36m304[39m 111ms {"meta":{}}
+[2026-11-29 17:56:27] INFO: GET /graph.json [36m304[39m 0ms {"meta":{}}
+[2026-11-29 17:56:27] INFO: GET /graph.json [36m304[39m 1ms {"meta":{}}
+[2026-11-29 17:56:41] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b65546a"}
+[2026-11-29 17:56:41] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b65546a","title":"Ophelia","relatedCount":8}
+[2026-11-29 17:56:41] INFO: GET /api/paintings/6a8daf8d5beef81d2b65546a [32m200[39m 96ms {"meta":{}}
+[2026-11-29 17:56:41] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b65546a"}
+[2026-11-29 17:56:41] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b65546a","title":"Ophelia","relatedCount":8}
+[2026-11-29 17:56:41] INFO: GET /api/paintings/6a8daf8d5beef81d2b65546a [36m304[39m 99ms {"meta":{}}
+[2026-11-29 17:56:44] INFO: Fetching all categories
+[2026-11-29 17:56:44] INFO: Fetching paintings {}
+[2026-11-29 17:56:44] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:44] INFO: GET /api/categories [36m304[39m 27ms {"meta":{}}
+[2026-11-29 17:56:44] INFO: Fetching all categories
+[2026-11-29 17:56:44] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:56:44] INFO: GET /api/categories [36m304[39m 28ms {"meta":{}}
+[2026-11-29 17:56:44] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:44] INFO: GET /api/paintings? [36m304[39m 158ms {"meta":{}}
+[2026-11-29 17:56:44] INFO: Fetching paintings {}
+[2026-11-29 17:56:44] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:56:44] INFO: GET /api/paintings? [36m304[39m 121ms {"meta":{}}
+[2026-11-29 17:56:45] INFO: GET /graph.json [36m304[39m 0ms {"meta":{}}
+[2026-11-29 17:56:45] INFO: GET /graph.json [36m304[39m 0ms {"meta":{}}
+[2026-11-29 17:58:46] INFO: Fetching all categories
+[2026-11-29 17:58:46] INFO: Fetching paintings {}
+[2026-11-29 17:58:46] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:58:46] INFO: GET /api/categories [36m304[39m 29ms {"meta":{}}
+[2026-11-29 17:58:46] INFO: Fetching all categories
+[2026-11-29 17:58:47] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:58:47] INFO: GET /api/categories [36m304[39m 29ms {"meta":{}}
+[2026-11-29 17:58:47] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:58:47] INFO: GET /api/paintings? [36m304[39m 139ms {"meta":{}}
+[2026-11-29 17:58:47] INFO: Fetching paintings {}
+[2026-11-29 17:58:47] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:58:47] INFO: GET /api/paintings? [36m304[39m 122ms {"meta":{}}
+[2026-11-29 17:58:50] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655465"}
+[2026-11-29 17:58:50] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655465","title":"The Apotheosis of Homer","relatedCount":8}
+[2026-11-29 17:58:50] INFO: GET /api/paintings/6a8daf8d5beef81d2b655465 [32m200[39m 103ms {"meta":{}}
+[2026-11-29 17:58:50] INFO: Fetching painting {"paintingId":"6a8daf8d5beef81d2b655465"}
+[2026-11-29 17:58:50] INFO: Painting fetched successfully {"paintingId":"6a8daf8d5beef81d2b655465","title":"The Apotheosis of Homer","relatedCount":8}
+[2026-11-29 17:58:50] INFO: GET /api/paintings/6a8daf8d5beef81d2b655465 [36m304[39m 87ms {"meta":{}}
+[2026-11-29 17:58:56] INFO: Fetching all categories
+[2026-11-29 17:58:56] INFO: Fetching paintings {}
+[2026-11-29 17:58:56] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:58:56] INFO: GET /api/categories [36m304[39m 27ms {"meta":{}}
+[2026-11-29 17:58:56] INFO: Fetching all categories
+[2026-11-29 17:58:56] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:58:56] INFO: GET /api/categories [36m304[39m 29ms {"meta":{}}
+[2026-11-29 17:58:56] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:58:56] INFO: GET /api/paintings? [36m304[39m 157ms {"meta":{}}
+[2026-11-29 17:58:56] INFO: Fetching paintings {}
+[2026-11-29 17:58:56] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:58:56] INFO: GET /api/paintings? [36m304[39m 119ms {"meta":{}}
+[2026-11-29 17:59:18] INFO: User login attempt {"email":"daniel@email.com"}
+[2026-11-29 17:59:18] INFO: Login successful {"userId":"6a569e7ac1a855b377fa02b9"}
+[2026-11-29 17:59:18] INFO: POST /api/users/login [32m200[39m 99ms {"meta":{}}
+[2026-11-29 17:59:19] INFO: Fetching all categories
+[2026-11-29 17:59:19] INFO: Fetching paintings {}
+[2026-11-29 17:59:19] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:59:19] INFO: GET /api/categories [36m304[39m 36ms {"meta":{}}
+[2026-11-29 17:59:19] INFO: Fetching all categories
+[2026-11-29 17:59:19] INFO: Categories fetched successfully {"count":7}
+[2026-11-29 17:59:19] INFO: GET /api/categories [36m304[39m 38ms {"meta":{}}
+[2026-11-29 17:59:19] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:59:19] INFO: GET /api/paintings? [36m304[39m 130ms {"meta":{}}
+[2026-11-29 17:59:19] INFO: Fetching paintings {}
+[2026-11-29 17:59:19] INFO: Paintings fetched successfully {"count":24}
+[2026-11-29 17:59:20] INFO: GET /api/paintings? [36m304[39m 83ms {"meta":{}}
+[2026-11-29 18:14:51] INFO: Connected to MongoDB
+[2026-11-29 18:14:51] INFO: Server running on http://localhost:5000
+[2026-11-29 18:14:56] INFO: GET /api/users/me [33m401[39m 4ms {"meta":{}}
+[2026-11-29 18:14:56] INFO: GET /api/users/me [33m401[39m 0ms {"meta":{}}

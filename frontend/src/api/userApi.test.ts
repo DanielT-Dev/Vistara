@@ -263,7 +263,6 @@ describe("deleteUser", () => {
         ).rejects.toThrow("User not found");
     });
 });
-
 // -----------------------------------------------------------------------------
 // LOGIN USER
 // -----------------------------------------------------------------------------
@@ -276,7 +275,6 @@ describe("loginUser", () => {
     it("logs in successfully", async () => {
         const mockResponse = {
             message: "Login successful",
-            token: "fake-jwt-token",
             user: {
                 id: "123",
                 username: "john",
@@ -291,7 +289,8 @@ describe("loginUser", () => {
 
         const result = await loginUser(
             "john@example.com",
-            "password123"
+            "password123",
+            true
         );
 
         expect(result).toEqual(mockResponse);
@@ -300,12 +299,14 @@ describe("loginUser", () => {
             "http://localhost:5000/api/users/login",
             {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
                     email: "john@example.com",
                     password: "password123",
+                    rememberMe: true,
                 }),
             }
         );
@@ -322,10 +323,9 @@ describe("loginUser", () => {
         await expect(
             loginUser(
                 "john@example.com",
-                "wrongpassword"
+                "wrongpassword",
+                false
             )
-        ).rejects.toThrow(
-            "Invalid email or password"
-        );
+        ).rejects.toThrow("Invalid email or password");
     });
 });

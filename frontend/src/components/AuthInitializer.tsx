@@ -1,66 +1,37 @@
+
 import { useEffect } from "react";
 import { useAppDispatch } from "../hooks/useAppDispatch";
+
 import {
-  initializeAuth,
-  finishAuthInitialization,
+    initializeAuth,
+    finishAuthInitialization,
 } from "../store/authSlice";
 
+import { getCurrentUser } from "../api/userApi";
 
 export default function AuthInitializer({
-  children,
+    children,
 }: {
-  children: React.ReactNode;
+    children: React.ReactNode;
 }) {
+    const dispatch = useAppDispatch();
 
-  const dispatch = useAppDispatch();
+    useEffect(() => {
+        const initialize = async () => {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            try {
+                const data = await getCurrentUser();
 
+                dispatch(initializeAuth(data.user));
 
-  useEffect(() => {
+            } catch (error) {
+                dispatch(finishAuthInitialization());
+            }
+        };
 
-    const token =
-      localStorage.getItem("token");
+        initialize();
+    }, [dispatch]);
 
-    const user =
-      localStorage.getItem("user");
-
-
-    if (token && user) {
-
-      try {
-
-        dispatch(
-          initializeAuth({
-            token,
-            user: JSON.parse(user),
-          })
-        );
-
-      } catch (error) {
-
-        console.error(
-          "Failed to restore authentication",
-          error
-        );
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-
-        dispatch(
-          finishAuthInitialization()
-        );
-
-      }
-
-    } else {
-
-      dispatch(
-        finishAuthInitialization()
-      );
-
-    }
-
-  }, [dispatch]);
-
-
-  return children;
+    return children;
 }
