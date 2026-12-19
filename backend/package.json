@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon",
-    "seed": "node seed/seedPaintings.js"
+    "seed": "node seed/seedPaintings.js",
+    "similarity": "node scripts/similarity/buildRelationships.js",
+    "export:graph": "node scripts/graph/exportGraph.js"
   },
   "keywords": [],
   "author": "",

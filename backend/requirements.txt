@@ -1,0 +1,9 @@
+pymongo
+python-dotenv
+requests
+Pillow
+sentence-transformers
+transformers
+torch
+networkx
+python-louvain
