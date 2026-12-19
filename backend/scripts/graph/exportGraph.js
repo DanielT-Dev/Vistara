@@ -18,7 +18,7 @@ async function main() {
   await mongoose.connect(mongoUri);
 
   const paintings = await Painting.find({})
-    .select("title artist year tags categories relatedPaintings")
+    .select("title artist year tags categories imageUrls relatedPaintings")
     .lean();
 
   const nodes = paintings.map((painting) => ({
@@ -28,6 +28,7 @@ async function main() {
     year: painting.year || null,
     tags: painting.tags || [],
     categories: (painting.categories || []).map(String),
+    imageUrls: painting.imageUrls || [],
   }));
 
   const edges = new Map();
@@ -62,10 +63,7 @@ async function main() {
 
   fs.mkdirSync(outputDirectory, { recursive: true });
 
-  const outputPath = path.join(
-    outputDirectory,
-    "paintings-graph.json"
-  );
+  const outputPath = path.join(outputDirectory, "paintings-graph.json");
 
   fs.writeFileSync(
     outputPath,
@@ -76,13 +74,12 @@ async function main() {
   console.log(`Exported ${nodes.length} nodes.`);
   console.log(`Exported ${graph.links.length} edges.`);
   console.log(`Saved graph to ${outputPath}`);
+
+  await mongoose.disconnect();
 }
 
-main()
-  .catch((error) => {
-    console.error("Graph export failed:", error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await mongoose.disconnect();
-  });
+main().catch(async (error) => {
+  console.error("Graph export failed:", error);
+  await mongoose.disconnect();
+  process.exitCode = 1;
+});

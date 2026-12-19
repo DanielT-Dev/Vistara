@@ -11,6 +11,7 @@ import {
   Flex,
   HStack,
   IconButton,
+  Image,
   Input,
   InputGroup,
   InputLeftElement,
@@ -37,7 +38,10 @@ type GraphNode = {
   id: string;
   title: string;
   artist: string;
-  year?: number;
+  year?: number | null;
+  medium?: string;
+  description?: string;
+  imageUrls?: string[];
   tags?: string[];
   categories?: string[];
   x?: number;
@@ -49,11 +53,21 @@ type GraphLink = {
   target: any;
   weight?: number;
   score?: number;
+  type?: string;
 };
 
 type GraphData = {
   nodes: GraphNode[];
   links: GraphLink[];
+};
+
+type GraphStats = {
+  nodeCount: number;
+  edgeCount: number;
+  averageDegree: number;
+  density: number;
+  components: number;
+  clustering: number;
 };
 
 const movementColors: Record<string, string> = {
@@ -114,11 +128,7 @@ function getWeight(link: GraphLink): number {
 function getMovement(tags: string[] = []): string {
   const known = Object.keys(movementColors);
 
-  return (
-    tags.find((tag) =>
-      known.includes(tag.toLowerCase())
-    ) || "Other"
-  );
+  return tags.find((tag) => known.includes(tag.toLowerCase())) || "Other";
 }
 
 function getNodeColor(node: GraphNode): string {
@@ -147,18 +157,113 @@ function getNodeColor(node: GraphNode): string {
   return colors[Math.abs(hash) % colors.length];
 }
 
+function getImage(node?: GraphNode | null): string | undefined {
+  return node?.imageUrls?.[0] || undefined;
+}
+
+function getSharedTags(a: GraphNode, b: GraphNode): string[] {
+  const tagsA = (a.tags || []).map((tag) => tag.toLowerCase());
+
+  return (b.tags || []).filter((tag) =>
+    tagsA.includes(tag.toLowerCase())
+  );
+}
+
+function calculateGraphStats(graph: GraphData): GraphStats {
+  const nodeIds = graph.nodes.map((node) => node.id);
+  const adjacency = new Map<string, Set<string>>();
+
+  nodeIds.forEach((id) => adjacency.set(id, new Set()));
+
+  graph.links.forEach((link) => {
+    const source = getNodeId(link.source);
+    const target = getNodeId(link.target);
+
+    if (source === target) return;
+
+    adjacency.get(source)?.add(target);
+    adjacency.get(target)?.add(source);
+  });
+
+  const nodeCount = nodeIds.length;
+  const edgeCount = graph.links.length;
+  const averageDegree =
+    nodeCount > 0 ? (2 * edgeCount) / nodeCount : 0;
+
+  const possibleEdges = (nodeCount * (nodeCount - 1)) / 2;
+  const density =
+    possibleEdges > 0 ? edgeCount / possibleEdges : 0;
+
+  // Connected components using breadth-first search.
+  const visited = new Set<string>();
+  let components = 0;
+
+  for (const id of nodeIds) {
+    if (visited.has(id)) continue;
+
+    components++;
+    const queue = [id];
+    visited.add(id);
+
+    while (queue.length > 0) {
+      const current = queue.shift()!;
+
+      adjacency.get(current)?.forEach((neighbor) => {
+        if (!visited.has(neighbor)) {
+          visited.add(neighbor);
+          queue.push(neighbor);
+        }
+      });
+    }
+  }
+
+  // Average local clustering coefficient.
+  let clusteringTotal = 0;
+
+  for (const id of nodeIds) {
+    const neighbors = [...(adjacency.get(id) || [])];
+    const degree = neighbors.length;
+
+    if (degree < 2) continue;
+
+    let connectedNeighborPairs = 0;
+
+    for (let i = 0; i < neighbors.length; i++) {
+      for (let j = i + 1; j < neighbors.length; j++) {
+        if (adjacency.get(neighbors[i])?.has(neighbors[j])) {
+          connectedNeighborPairs++;
+        }
+      }
+    }
+
+    clusteringTotal +=
+      (2 * connectedNeighborPairs) / (degree * (degree - 1));
+  }
+
+  const clustering =
+    nodeCount > 0 ? clusteringTotal / nodeCount : 0;
+
+  return {
+    nodeCount,
+    edgeCount,
+    averageDegree,
+    density,
+    components,
+    clustering,
+  };
+}
+
 export default function GraphView() {
   const [graph, setGraph] = useState<GraphData | null>(null);
   const [loadingError, setLoadingError] = useState(false);
 
   const [focusNode, setFocusNode] = useState<GraphNode | null>(null);
   const [hoverNode, setHoverNode] = useState<GraphNode | null>(null);
+  const [hoverLink, setHoverLink] = useState<GraphLink | null>(null);
 
   const [darkMode, setDarkMode] = useState(true);
-
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-
   const [zoomLevel, setZoomLevel] = useState(1);
 
   const [dimensions, setDimensions] = useState({
@@ -170,9 +275,8 @@ export default function GraphView() {
   const navigate = useNavigate();
 
   const isMobile = dimensions.width < 900;
-  const panelWidth = isMobile ? 0 : 370;
+  const panelWidth = isMobile ? 0 : 390;
   const graphWidth = Math.max(300, dimensions.width - panelWidth);
-
   const theme = darkMode ? dark : light;
 
   useEffect(() => {
@@ -184,10 +288,7 @@ export default function GraphView() {
     };
 
     window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
@@ -216,19 +317,54 @@ export default function GraphView() {
     if (!graph || !fgRef.current) return;
 
     const charge = fgRef.current.d3Force("charge");
-
-    if (charge) {
-      charge.strength(isMobile ? -100 : -190);
-    }
+    if (charge) charge.strength(isMobile ? -100 : -190);
 
     const link = fgRef.current.d3Force("link");
-
     if (link) {
-      link.distance((edge: GraphLink) => {
-        return Math.max(65, 125 - getWeight(edge) * 25);
-      });
+      link.distance((edge: GraphLink) =>
+        Math.max(65, 125 - getWeight(edge) * 25)
+      );
     }
   }, [graph, isMobile]);
+
+  const graphStats = useMemo(
+    () => (graph ? calculateGraphStats(graph) : null),
+    [graph]
+  );
+
+  const nodeDegrees = useMemo(() => {
+    const degrees = new Map<string, number>();
+
+    if (!graph) return degrees;
+
+    graph.nodes.forEach((node) => degrees.set(node.id, 0));
+
+    graph.links.forEach((link) => {
+      const source = getNodeId(link.source);
+      const target = getNodeId(link.target);
+
+      degrees.set(source, (degrees.get(source) || 0) + 1);
+      degrees.set(target, (degrees.get(target) || 0) + 1);
+    });
+
+    return degrees;
+  }, [graph]);
+
+  const connectedNodeIds = useMemo(() => {
+    const ids = new Set<string>();
+
+    if (!graph || !focusNode) return ids;
+
+    graph.links.forEach((link) => {
+      const source = getNodeId(link.source);
+      const target = getNodeId(link.target);
+
+      if (source === focusNode.id) ids.add(target);
+      if (target === focusNode.id) ids.add(source);
+    });
+
+    return ids;
+  }, [graph, focusNode]);
 
   const searchResults = useMemo(() => {
     if (!graph || !searchQuery.trim()) return [];
@@ -244,21 +380,20 @@ export default function GraphView() {
       .slice(0, 7);
   }, [graph, searchQuery]);
 
-  const getConnections = (node: GraphNode) => {
-    if (!graph) return [];
+  const connections = useMemo(() => {
+    if (!graph || !focusNode) return [];
 
     return graph.links
       .filter((link) => {
         const source = getNodeId(link.source);
         const target = getNodeId(link.target);
 
-        return source === node.id || target === node.id;
+        return source === focusNode.id || target === focusNode.id;
       })
       .map((link) => {
         const source = getNodeId(link.source);
         const target = getNodeId(link.target);
-
-        const relatedId = source === node.id ? target : source;
+        const relatedId = source === focusNode.id ? target : source;
 
         const painting = graph.nodes.find(
           (candidate) => candidate.id === relatedId
@@ -268,24 +403,27 @@ export default function GraphView() {
 
         return {
           painting,
-          score: getWeight(link),
+          weight: getWeight(link),
+          sharedTags: getSharedTags(focusNode, painting),
         };
       })
       .filter(
         (
           item
-        ): item is { painting: GraphNode; score: number } =>
-          item !== null
+        ): item is {
+          painting: GraphNode;
+          weight: number;
+          sharedTags: string[];
+        } => item !== null
       )
-      .sort((a, b) => b.score - a.score);
-  };
-
-  const connections = focusNode ? getConnections(focusNode) : [];
+      .sort((a, b) => b.weight - a.weight);
+  }, [graph, focusNode]);
 
   const selectNode = (node: GraphNode) => {
     setFocusNode(node);
     setSearchQuery(node.title);
     setSearchOpen(false);
+    setHoverLink(null);
 
     if (node.x !== undefined && node.y !== undefined) {
       fgRef.current?.centerAt(node.x, node.y, 500);
@@ -346,8 +484,6 @@ export default function GraphView() {
     ? getMovement(focusNode.tags)
     : "";
 
-  const strongestConnection = connections[0];
-
   return (
     <Box
       position="fixed"
@@ -358,7 +494,6 @@ export default function GraphView() {
       transition="background 0.2s ease"
     >
       {/* GRAPH CANVAS */}
-
       <Box
         position="absolute"
         inset={0}
@@ -374,25 +509,75 @@ export default function GraphView() {
           cooldownTicks={200}
           d3AlphaDecay={0.025}
           d3VelocityDecay={0.18}
-          enableNodeDrag={true}
-          enableZoomInteraction={true}
-          enablePanInteraction={true}
+          enableNodeDrag
+          enableZoomInteraction
+          enablePanInteraction
           minZoom={0.15}
           maxZoom={8}
-          onZoom={(transform: any) => {
-            setZoomLevel(transform.k);
-          }}
+          onZoom={(transform: any) => setZoomLevel(transform.k)}
           onBackgroundClick={() => {
             setFocusNode(null);
+            setHoverLink(null);
           }}
-          onNodeClick={(node: any) => {
-            selectNode(node as GraphNode);
+          onNodeClick={(node: any) => selectNode(node as GraphNode)}
+          onNodeRightClick={(node: any) =>
+            openPainting(node as GraphNode)
+          }
+          onNodeHover={(node: any) =>
+            setHoverNode(node as GraphNode | null)
+          }
+          onLinkHover={(link: any) =>
+            setHoverLink(link as GraphLink | null)
+          }
+          nodeLabel={(node: any) => {
+            const graphNode = node as GraphNode;
+            const degree = nodeDegrees.get(graphNode.id) || 0;
+
+            return `
+              <div style="
+                padding: 10px 12px;
+                background: ${darkMode ? "#202229" : "#FFFFFF"};
+                color: ${darkMode ? "#F4F1EB" : "#252525"};
+                border: 1px solid ${darkMode ? "#454750" : "#DDDBD5"};
+                border-radius: 9px;
+                font-family: Arial, sans-serif;
+                min-width: 150px;
+              ">
+                <div style="font-weight: 700; margin-bottom: 4px;">
+                  ${graphNode.title}
+                </div>
+                <div style="font-size: 11px; opacity: 0.7;">
+                  ${graphNode.artist}
+                </div>
+                <div style="font-size: 11px; margin-top: 7px;">
+                  Connections: <b>${degree}</b>
+                </div>
+                ${
+                  graphNode.year
+                    ? `<div style="font-size: 11px;">Year: ${graphNode.year}</div>`
+                    : ""
+                }
+              </div>
+            `;
           }}
-          onNodeRightClick={(node: any) => {
-            openPainting(node as GraphNode);
-          }}
-          onNodeHover={(node: any) => {
-            setHoverNode(node as GraphNode | null);
+          linkLabel={(link: any) => {
+            const weight = getWeight(link);
+            const type = link.type || "Similarity relationship";
+
+            return `
+              <div style="
+                padding: 7px 10px;
+                background: ${darkMode ? "#202229" : "#FFFFFF"};
+                color: ${darkMode ? "#F4F1EB" : "#252525"};
+                border: 1px solid ${darkMode ? "#454750" : "#DDDBD5"};
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+                font-size: 12px;
+              ">
+                <b>${type}</b><br/>
+                Ranking score: ${weight.toFixed(3)}
+              </div>
+            `;
           }}
           nodePointerAreaPaint={(
             node: any,
@@ -400,8 +585,7 @@ export default function GraphView() {
             ctx: CanvasRenderingContext2D,
             globalScale: number
           ) => {
-            // Keep the clickable area large even when zoomed out.
-            const hitRadius = 16 / Math.max(globalScale, 0.1);
+            const hitRadius = 18 / Math.max(globalScale, 0.1);
 
             ctx.fillStyle = color;
             ctx.beginPath();
@@ -414,45 +598,56 @@ export default function GraphView() {
             globalScale: number
           ) => {
             const graphNode = node as GraphNode;
-
             const selected = focusNode?.id === graphNode.id;
             const hovered = hoverNode?.id === graphNode.id;
-
             const color = getNodeColor(graphNode);
 
-            const radius = selected ? 8 : hovered ? 7 : 5;
+            const degree = nodeDegrees.get(graphNode.id) || 0;
+            const radius = Math.min(10, 4.5 + Math.sqrt(degree) * 0.8);
 
             const isConnected =
               !focusNode ||
-              graph.links.some((link) => {
-                const source = getNodeId(link.source);
-                const target = getNodeId(link.target);
-
-                return (
-                  (source === focusNode.id && target === graphNode.id) ||
-                  (target === focusNode.id && source === graphNode.id)
-                );
-              });
+              connectedNodeIds.has(graphNode.id) ||
+              selected;
 
             const opacity =
-              focusNode && !selected && !isConnected ? 0.12 : 1;
+              focusNode && !isConnected ? 0.12 : 1;
 
             ctx.save();
             ctx.globalAlpha = opacity;
 
-            // Soft outer glow
+            // Outer glow.
+            if (selected || hovered) {
+              ctx.beginPath();
+              ctx.arc(
+                node.x,
+                node.y,
+                radius + (selected ? 9 : 6),
+                0,
+                Math.PI * 2
+              );
+              ctx.fillStyle = color + "35";
+              ctx.fill();
+            }
+
+            // Node halo.
             ctx.beginPath();
-            ctx.arc(node.x, node.y, radius + 5, 0, Math.PI * 2);
-            ctx.fillStyle = color + "30";
+            ctx.arc(node.x, node.y, radius + 4, 0, Math.PI * 2);
+            ctx.fillStyle = color + "25";
             ctx.fill();
 
-            // Main vertex
+            // Main node.
             ctx.beginPath();
-            ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+            ctx.arc(
+              node.x,
+              node.y,
+              radius + (selected ? 1.5 : hovered ? 1 : 0),
+              0,
+              Math.PI * 2
+            );
             ctx.fillStyle = color;
             ctx.fill();
 
-            // Selected outline
             if (selected || hovered) {
               ctx.beginPath();
               ctx.arc(node.x, node.y, radius + 3, 0, Math.PI * 2);
@@ -461,19 +656,33 @@ export default function GraphView() {
               ctx.stroke();
             }
 
-            // Labels
+            // Connection count displayed at higher zoom levels.
+            if (selected || hovered || globalScale > 2.2) {
+              const fontSize = 9 / globalScale;
+
+              ctx.font = `600 ${fontSize}px Inter, Arial, sans-serif`;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "top";
+              ctx.fillStyle = theme.muted;
+
+              ctx.fillText(
+                String(degree),
+                node.x,
+                node.y + radius + 7
+              );
+            }
+
+            // Painting title.
             if (selected || hovered || globalScale > 1.15) {
               const fontSize = 12 / globalScale;
 
               ctx.font = `600 ${fontSize}px Inter, Arial, sans-serif`;
               ctx.textAlign = "left";
               ctx.textBaseline = "middle";
-
               ctx.shadowColor = darkMode
                 ? "rgba(0,0,0,0.8)"
                 : "rgba(255,255,255,0.9)";
               ctx.shadowBlur = 5 / globalScale;
-
               ctx.fillStyle = theme.text;
 
               ctx.fillText(
@@ -486,30 +695,51 @@ export default function GraphView() {
             ctx.restore();
           }}
           linkColor={(link: GraphLink) => {
-            if (!focusNode) return theme.edge;
-
             const source = getNodeId(link.source);
             const target = getNodeId(link.target);
 
-            return source === focusNode.id || target === focusNode.id
-              ? theme.edgeActive
-              : "rgba(120,120,120,0.035)";
+            if (
+              hoverLink === link ||
+              (focusNode &&
+                (source === focusNode.id || target === focusNode.id))
+            ) {
+              return theme.edgeActive;
+            }
+
+            if (focusNode) return "rgba(120,120,120,0.035)";
+
+            return theme.edge;
           }}
           linkWidth={(link: GraphLink) => {
             const source = getNodeId(link.source);
             const target = getNodeId(link.target);
 
-            const active =
-              focusNode &&
-              (source === focusNode.id || target === focusNode.id);
+            if (hoverLink === link) return 3;
 
-            return active ? 2 : 1;
+            return focusNode &&
+              (source === focusNode.id || target === focusNode.id)
+              ? 2
+              : 1;
           }}
+          linkDirectionalParticles={(link: GraphLink) => {
+            if (!focusNode) return 0;
+
+            const source = getNodeId(link.source);
+            const target = getNodeId(link.target);
+
+            return source === focusNode.id || target === focusNode.id
+              ? 2
+              : 0;
+          }}
+          linkDirectionalParticleWidth={2}
+          linkDirectionalParticleSpeed={0.004}
+          linkDirectionalParticleColor={() =>
+            darkMode ? "#F4F1EB" : "#444444"
+          }
         />
       </Box>
 
       {/* TOP HEADER */}
-
       <Flex
         position="absolute"
         top={0}
@@ -523,13 +753,7 @@ export default function GraphView() {
         gap={4}
         pointerEvents="none"
       >
-        {/* BRAND */}
-
-        <HStack
-          spacing={3}
-          pointerEvents="auto"
-          flexShrink={0}
-        >
+        <HStack spacing={3} pointerEvents="auto" flexShrink={0}>
           <Tooltip label="Go back">
             <IconButton
               aria-label="Go back"
@@ -545,14 +769,9 @@ export default function GraphView() {
           </Tooltip>
 
           <Box>
-            <Text
-              fontSize="sm"
-              fontWeight="800"
-              letterSpacing="-0.02em"
-            >
+            <Text fontSize="sm" fontWeight="800" letterSpacing="-0.02em">
               ART EXPLORER
             </Text>
-
             <Text fontSize="10px" color={theme.muted}>
               Painting similarity network
             </Text>
@@ -560,13 +779,7 @@ export default function GraphView() {
         </HStack>
 
         {/* SEARCH */}
-
-        <Box
-          position="relative"
-          flex={1}
-          maxW="440px"
-          pointerEvents="auto"
-        >
+        <Box position="relative" flex={1} maxW="440px" pointerEvents="auto">
           <InputGroup>
             <InputLeftElement h="44px" pl={1}>
               <FiSearch color={theme.muted} />
@@ -580,9 +793,7 @@ export default function GraphView() {
               }}
               onFocus={() => setSearchOpen(true)}
               onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  closeSearch();
-                }
+                if (event.key === "Escape") closeSearch();
 
                 if (event.key === "Enter" && searchResults.length > 0) {
                   selectNode(searchResults[0]);
@@ -632,7 +843,7 @@ export default function GraphView() {
               borderRadius="14px"
               boxShadow={theme.shadow}
               p={2}
-              maxH="360px"
+              maxH="420px"
               overflowY="auto"
             >
               {searchResults.length > 0 ? (
@@ -642,8 +853,8 @@ export default function GraphView() {
                       key={node.id}
                       variant="ghost"
                       h="auto"
-                      minH="58px"
-                      px={3}
+                      minH="76px"
+                      px={2}
                       py={2}
                       justifyContent="flex-start"
                       textAlign="left"
@@ -652,12 +863,15 @@ export default function GraphView() {
                       _hover={{ bg: theme.hover }}
                     >
                       <HStack w="100%" spacing={3}>
-                        <Box
-                          w="9px"
-                          h="9px"
+                        <Image
+                          src={getImage(node)}
+                          alt={node.title}
+                          boxSize="54px"
+                          objectFit="cover"
+                          borderRadius="8px"
+                          bg={theme.elevated}
+                          fallbackSrc="https://placehold.co/100x100?text=Art"
                           flexShrink={0}
-                          borderRadius="full"
-                          bg={getNodeColor(node)}
                         />
 
                         <Box flex={1} minW={0}>
@@ -669,14 +883,14 @@ export default function GraphView() {
                           >
                             {node.title}
                           </Text>
-
-                          <Text
-                            fontSize="xs"
-                            color={theme.muted}
-                            noOfLines={1}
-                          >
+                          <Text fontSize="xs" color={theme.muted} noOfLines={1}>
                             {node.artist}
                           </Text>
+                          {node.year && (
+                            <Text fontSize="10px" color={theme.subtle}>
+                              {node.year}
+                            </Text>
+                          )}
                         </Box>
 
                         <FiChevronRight color={theme.muted} />
@@ -692,8 +906,6 @@ export default function GraphView() {
             </Box>
           )}
         </Box>
-
-        {/* THEME */}
 
         <Tooltip label={darkMode ? "Switch to light theme" : "Switch to dark theme"}>
           <IconButton
@@ -711,23 +923,115 @@ export default function GraphView() {
         </Tooltip>
       </Flex>
 
-      {/* GRAPH CONTROLS */}
-
-      <HStack
+      {/* BOTTOM-LEFT GRAPH TOOLS */}
+      <VStack
         position="absolute"
-        bottom={isMobile ? "auto" : 6}
-        top={isMobile ? 80 : "auto"}
+        bottom={5}
         left={5}
         zIndex={10}
-        bg={theme.panel}
-        border={`1px solid ${theme.border}`}
-        borderRadius="14px"
-        px={3}
-        py={2}
+        align="stretch"
         spacing={3}
-        boxShadow={theme.shadow}
+        display={{ base: "none", md: "flex" }}
+        maxW="190px"
       >
-        <Tooltip label="Fit the entire graph">
+        <Box
+          bg={theme.panel}
+          border={`1px solid ${theme.border}`}
+          borderRadius="14px"
+          px={3}
+          py={2}
+          boxShadow={theme.shadow}
+        >
+          <HStack spacing={2}>
+            <Tooltip label="Fit the entire graph">
+              <IconButton
+                aria-label="Fit graph"
+                icon={<FiMaximize2 />}
+                size="sm"
+                variant="ghost"
+                color={theme.text}
+                onClick={fitGraph}
+                _hover={{ bg: theme.hover }}
+              />
+            </Tooltip>
+
+            <Divider orientation="vertical" h="22px" borderColor={theme.border} />
+
+            <Text fontSize="xs" color={theme.muted} minW="42px">
+              {zoomLevel.toFixed(1)}x
+            </Text>
+          </HStack>
+
+          <Box px={1} pt={2}>
+            <input
+              aria-label="Graph zoom"
+              type="range"
+              min="0.15"
+              max="4"
+              step="0.05"
+              value={Math.min(4, Math.max(0.15, zoomLevel))}
+              onChange={(event) => {
+                const value = Number(event.target.value);
+                setZoomLevel(value);
+                fgRef.current?.zoom(value, 150);
+              }}
+              style={{
+                width: "100%",
+                accentColor: darkMode ? "#E5E0D8" : "#333333",
+                cursor: "pointer",
+              }}
+            />
+          </Box>
+        </Box>
+
+        <Box
+          bg={theme.panel}
+          border={`1px solid ${theme.border}`}
+          borderRadius="12px"
+          px={3}
+          py={3}
+          boxShadow={theme.shadow}
+        >
+          <Text
+            fontSize="9px"
+            fontWeight="800"
+            color={theme.muted}
+            letterSpacing="0.12em"
+            mb={2}
+          >
+            ART MOVEMENTS
+          </Text>
+
+          <VStack align="start" spacing={1}>
+            {Object.entries(movementColors).slice(0, 5).map(([name, color]) => (
+              <HStack key={name} spacing={2}>
+                <Box w="7px" h="7px" borderRadius="full" bg={color} />
+                <Text
+                  fontSize="10px"
+                  color={theme.muted}
+                  textTransform="capitalize"
+                >
+                  {name}
+                </Text>
+              </HStack>
+            ))}
+          </VStack>
+        </Box>
+      </VStack>
+
+      {/* MOBILE GRAPH CONTROLS */}
+      {isMobile && (
+        <HStack
+          position="absolute"
+          top="76px"
+          left={3}
+          zIndex={10}
+          bg={theme.panel}
+          border={`1px solid ${theme.border}`}
+          borderRadius="12px"
+          p={2}
+          boxShadow={theme.shadow}
+        >
           <IconButton
             aria-label="Fit graph"
             icon={<FiMaximize2 />}
@@ -735,86 +1039,21 @@ export default function GraphView() {
             variant="ghost"
             color={theme.text}
             onClick={fitGraph}
-            _hover={{ bg: theme.hover }}
           />
-        </Tooltip>
-
-        <Divider orientation="vertical" h="22px" borderColor={theme.border} />
-
-        <Text fontSize="xs" color={theme.muted} minW="42px">
-          {zoomLevel.toFixed(1)}x
-        </Text>
-
-        <Box w={{ base: "90px", md: "125px" }}>
-          <input
-            aria-label="Graph zoom"
-            type="range"
-            min="0.15"
-            max="4"
-            step="0.05"
-            value={Math.min(4, Math.max(0.15, zoomLevel))}
-            onChange={(event) => {
-              const value = Number(event.target.value);
-              setZoomLevel(value);
-              fgRef.current?.zoom(value, 150);
-            }}
-            style={{
-              width: "100%",
-              accentColor: darkMode ? "#E5E0D8" : "#333333",
-              cursor: "pointer",
-            }}
-          />
-        </Box>
-      </HStack>
-
-      {/* GRAPH LEGEND */}
-
-      <Box
-        position="absolute"
-        bottom={isMobile ? "auto" : 6}
-        top={isMobile ? 140 : "auto"}
-        left={5}
-        zIndex={9}
-        bg={theme.panel}
-        border={`1px solid ${theme.border}`}
-        borderRadius="12px"
-        px={3}
-        py={2}
-        boxShadow={theme.shadow}
-        display={{ base: "none", md: "block" }}
-      >
-        <Text
-          fontSize="9px"
-          fontWeight="800"
-          color={theme.muted}
-          letterSpacing="0.12em"
-          mb={2}
-        >
-          MOVEMENTS
-        </Text>
-
-        <VStack align="start" spacing={1}>
-          {Object.entries(movementColors).slice(0, 5).map(([name, color]) => (
-            <HStack key={name} spacing={2}>
-              <Box w="7px" h="7px" borderRadius="full" bg={color} />
-              <Text fontSize="10px" color={theme.muted} textTransform="capitalize">
-                {name}
-              </Text>
-            </HStack>
-          ))}
-        </VStack>
-      </Box>
+          <Text fontSize="xs" color={theme.muted}>
+            {zoomLevel.toFixed(1)}x
+          </Text>
+        </HStack>
+      )}
 
       {/* INFORMATION PANEL */}
-
       <Box
         position="absolute"
-        top={0}
         right={0}
         bottom={0}
-        width={isMobile ? "100%" : `${panelWidth}px`}
-        maxH={isMobile ? "48vh" : "100%"}
         top={isMobile ? "auto" : 0}
+        width={isMobile ? "100%" : `${panelWidth}px`}
+        maxH={isMobile ? "58vh" : "100%"}
         bg={theme.panel}
         borderLeft={isMobile ? "none" : `1px solid ${theme.border}`}
         borderTop={isMobile ? `1px solid ${theme.border}` : "none"}
@@ -823,6 +1062,7 @@ export default function GraphView() {
         boxShadow={theme.shadow}
         p={{ base: 4, md: 6 }}
         transition="background 0.2s ease"
+        borderTopRadius={isMobile ? "20px" : 0}
       >
         <Flex justify="space-between" align="center" mb={6}>
           <Box>
@@ -834,7 +1074,6 @@ export default function GraphView() {
             >
               COLLECTION
             </Text>
-
             <Text fontSize="xl" fontWeight="700" mt={1}>
               {focusNode ? "Artwork details" : "Explore the graph"}
             </Text>
@@ -860,15 +1099,16 @@ export default function GraphView() {
               bg={theme.elevated}
               borderRadius="16px"
               p={5}
+              transition="transform 0.2s ease, background 0.2s ease"
+              _hover={{ transform: "translateY(-2px)" }}
             >
               <Text fontSize="sm" fontWeight="700" mb={2}>
                 A collection of connected artworks
               </Text>
-
               <Text fontSize="sm" color={theme.muted} lineHeight="1.7">
-                Explore how paintings relate to one another through
-                their visual and semantic characteristics.
-                Select any point in the network to discover its connections.
+                Explore how paintings relate to one another through their
+                visual and semantic characteristics. Select any point in
+                the network to discover its connections.
               </Text>
             </Box>
 
@@ -884,13 +1124,82 @@ export default function GraphView() {
               theme={theme}
             />
 
+            {graphStats && (
+              <Box>
+                <Flex align="center" justify="space-between" mb={3}>
+                  <Text
+                    fontSize="10px"
+                    fontWeight="800"
+                    letterSpacing="0.12em"
+                    color={theme.muted}
+                  >
+                    NETWORK ANALYSIS
+                  </Text>
+                  <Badge
+                    bg={theme.elevated}
+                    color={theme.muted}
+                    borderRadius="full"
+                    px={2}
+                  >
+                    Graph theory
+                  </Badge>
+                </Flex>
+
+                <Box
+                  border={`1px solid ${theme.border}`}
+                  borderRadius="14px"
+                  p={3}
+                >
+                  <SimpleStat
+                    label="Average degree (k̄)"
+                    value={Number(graphStats.averageDegree.toFixed(2))}
+                    theme={theme}
+                  />
+
+                  <Divider my={2} borderColor={theme.border} />
+
+                  <SimpleStat
+                    label="Graph density (D)"
+                    value={Number(graphStats.density.toFixed(4))}
+                    theme={theme}
+                  />
+
+                  <Divider my={2} borderColor={theme.border} />
+
+                  <SimpleStat
+                    label="Connected components"
+                    value={graphStats.components}
+                    theme={theme}
+                  />
+
+                  <Divider my={2} borderColor={theme.border} />
+
+                  <SimpleStat
+                    label="Clustering coefficient (C)"
+                    value={Number(graphStats.clustering.toFixed(3))}
+                    theme={theme}
+                  />
+                </Box>
+
+                <Text
+                  fontSize="10px"
+                  color={theme.subtle}
+                  mt={2}
+                  lineHeight="1.6"
+                >
+                  Density measures the proportion of possible connections
+                  that exist. Clustering measures how often a painting's
+                  neighbors are also connected to one another.
+                </Text>
+              </Box>
+            )}
+
             <Divider borderColor={theme.border} />
 
             <Box>
               <Text fontSize="xs" fontWeight="700" mb={3} color={theme.muted}>
                 HOW TO EXPLORE
               </Text>
-
               <VStack align="stretch" spacing={3}>
                 <Instruction
                   number="01"
@@ -898,14 +1207,12 @@ export default function GraphView() {
                   description="Click any node to inspect its connections."
                   theme={theme}
                 />
-
                 <Instruction
                   number="02"
                   title="Discover related works"
                   description="Explore the strongest relationships in the collection."
                   theme={theme}
                 />
-
                 <Instruction
                   number="03"
                   title="Open an artwork"
@@ -914,21 +1221,26 @@ export default function GraphView() {
                 />
               </VStack>
             </Box>
-
-            <Divider borderColor={theme.border} />
-
-            <Text fontSize="xs" color={theme.muted} lineHeight="1.7">
-              Each node represents a painting. Connections represent
-              similarity relationships, with stronger scores indicating
-              closer relationships.
-            </Text>
           </VStack>
         ) : (
           <VStack align="stretch" spacing={5}>
-            {/* SELECTED ARTWORK */}
+            {/* SELECTED ARTWORK IMAGE */}
+            <Image
+              src={getImage(focusNode)}
+              alt={focusNode.title}
+              w="100%"
+              h={{ base: "150px", md: "210px" }}
+              objectFit="contain"
+              bg={theme.elevated}
+              borderRadius="12px"
+              fallbackSrc="https://placehold.co/600x400?text=Artwork"
+              transition="transform 0.25s ease"
+              _hover={{ transform: "scale(1.015)" }}
+            />
 
+            {/* ARTWORK DETAILS */}
             <Box>
-              <HStack mb={3} spacing={2}>
+              <HStack mb={3} spacing={2} wrap="wrap">
                 <Badge
                   bg={getNodeColor(focusNode) + "22"}
                   color={getNodeColor(focusNode)}
@@ -961,44 +1273,50 @@ export default function GraphView() {
               </Text>
             </Box>
 
-            {/* STATISTICS */}
-
-            <Flex gap={3}>
-              <Box
-                flex={1}
-                p={3}
-                bg={theme.elevated}
-                borderRadius="12px"
+            {/* RELEVANT METADATA */}
+            <Box bg={theme.elevated} borderRadius="12px" p={3}>
+              <Text
+                fontSize="10px"
+                fontWeight="800"
+                color={theme.muted}
+                mb={3}
               >
-                <Text fontSize="10px" color={theme.muted} mb={1}>
-                  CONNECTIONS
-                </Text>
+                ARTWORK INFORMATION
+              </Text>
 
-                <Text fontSize="2xl" fontWeight="700">
-                  {connections.length}
+              <VStack align="stretch" spacing={2}>
+                {focusNode.year && (
+                  <MetadataRow label="Year" value={String(focusNode.year)} theme={theme} />
+                )}
+                {focusNode.medium && (
+                  <MetadataRow label="Medium" value={focusNode.medium} theme={theme} />
+                )}
+                <MetadataRow
+                  label="Connections"
+                  value={String(connections.length)}
+                  theme={theme}
+                />
+                <MetadataRow
+                  label="Degree"
+                  value={String(nodeDegrees.get(focusNode.id) || 0)}
+                  theme={theme}
+                />
+              </VStack>
+            </Box>
+
+            {/* DESCRIPTION */}
+            {focusNode.description && (
+              <Box>
+                <Text fontSize="10px" fontWeight="800" color={theme.muted} mb={2}>
+                  ABOUT THIS PAINTING
+                </Text>
+                <Text fontSize="sm" color={theme.muted} lineHeight="1.7">
+                  {focusNode.description}
                 </Text>
               </Box>
-
-              <Box
-                flex={1}
-                p={3}
-                bg={theme.elevated}
-                borderRadius="12px"
-              >
-                <Text fontSize="10px" color={theme.muted} mb={1}>
-                  TOP SCORE
-                </Text>
-
-                <Text fontSize="2xl" fontWeight="700">
-                  {strongestConnection
-                    ? strongestConnection.score.toFixed(2)
-                    : "—"}
-                </Text>
-              </Box>
-            </Flex>
+            )}
 
             {/* TAGS */}
-
             {(focusNode.tags || []).length > 0 && (
               <Box>
                 <Text fontSize="10px" fontWeight="800" color={theme.muted} mb={3}>
@@ -1026,13 +1344,11 @@ export default function GraphView() {
             <Divider borderColor={theme.border} />
 
             {/* RELATED PAINTINGS */}
-
             <Box>
               <Flex justify="space-between" align="center" mb={3}>
                 <Text fontSize="10px" fontWeight="800" color={theme.muted}>
                   RELATED PAINTINGS
                 </Text>
-
                 <Text fontSize="xs" color={theme.muted}>
                   {connections.length} results
                 </Text>
@@ -1045,64 +1361,65 @@ export default function GraphView() {
               ) : (
                 <VStack align="stretch" spacing={2}>
                   {connections.map((connection, index) => (
-                    <Button
+                    <Box
                       key={connection.painting.id}
-                      variant="ghost"
-                      h="auto"
-                      minH="64px"
-                      px={3}
-                      py={2}
-                      justifyContent="flex-start"
+                      as="button"
+                      type="button"
+                      w="100%"
                       textAlign="left"
-                      whiteSpace="normal"
+                      p={2}
+                      borderRadius="10px"
+                      bg="transparent"
+                      transition="background 0.2s ease, transform 0.2s ease"
+                      _hover={{
+                        bg: theme.hover,
+                        transform: "translateX(3px)",
+                      }}
                       onClick={() => selectNode(connection.painting)}
-                      _hover={{ bg: theme.hover }}
                     >
-                      <HStack w="100%" spacing={3}>
-                        <Text
-                          fontSize="xs"
-                          color={theme.subtle}
-                          minW="18px"
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </Text>
-
-                        <Box
-                          w="8px"
-                          h="8px"
-                          borderRadius="full"
-                          bg={getNodeColor(connection.painting)}
+                      <HStack spacing={3} align="center">
+                        <Image
+                          src={getImage(connection.painting)}
+                          alt={connection.painting.title}
+                          boxSize="64px"
+                          objectFit="cover"
+                          borderRadius="8px"
+                          bg={theme.elevated}
+                          fallbackSrc="https://placehold.co/100x100?text=Art"
                           flexShrink={0}
                         />
 
                         <Box flex={1} minW={0}>
-                          <Text
-                            fontSize="sm"
-                            fontWeight="600"
-                            color={theme.text}
-                            noOfLines={1}
-                          >
+                          <Text fontSize="sm" fontWeight="600" noOfLines={2}>
                             {connection.painting.title}
                           </Text>
-
-                          <Text
-                            fontSize="xs"
-                            color={theme.muted}
-                            noOfLines={1}
-                          >
+                          <Text fontSize="xs" color={theme.muted} noOfLines={1}>
                             {connection.painting.artist}
+                          </Text>
+
+                          {connection.sharedTags.length > 0 ? (
+                            <Text
+                              fontSize="10px"
+                              color={theme.subtle}
+                              mt={1}
+                              noOfLines={1}
+                            >
+                              Shared: {connection.sharedTags.slice(0, 2).join(", ")}
+                            </Text>
+                          ) : (
+                            <Text fontSize="10px" color={theme.subtle} mt={1}>
+                              Related artwork
+                            </Text>
+                          )}
+
+                          <Text fontSize="10px" color={theme.subtle} mt={1}>
+                            Ranking score: {connection.weight.toFixed(3)}
                           </Text>
                         </Box>
 
-                        <Text
-                          fontSize="sm"
-                          fontWeight="700"
-                          color={theme.text}
-                        >
-                          {connection.score.toFixed(2)}
-                        </Text>
+                        <FiChevronRight color={theme.muted} />
                       </HStack>
-                    </Button>
+                    </Box>
                   ))}
                 </VStack>
               )}
@@ -1110,21 +1427,18 @@ export default function GraphView() {
 
             <Divider borderColor={theme.border} />
 
-            {/* SCORE EXPLANATION */}
-
             <Box>
               <Text fontSize="10px" fontWeight="800" color={theme.muted} mb={2}>
-                ABOUT SIMILARITY
+                HOW RELATIONSHIPS ARE CALCULATED
               </Text>
-
               <Text fontSize="xs" color={theme.muted} lineHeight="1.7">
-                Similarity scores combine text-based, tag-based,
-                category-based, semantic, and visual signals.
-                A higher score indicates a stronger overall relationship.
+                Paintings are connected using a combination of textual,
+                tag-based, category-based, semantic, and visual similarity.
+                Related paintings are ordered by their combined similarity
+                score. This score is a ranking signal, not a probability
+                or percentage.
               </Text>
             </Box>
-
-            {/* OPEN PAINTING */}
 
             <Button
               rightIcon={<FiExternalLink />}
@@ -1132,7 +1446,9 @@ export default function GraphView() {
               color={darkMode ? "#202020" : "#FFFFFF"}
               _hover={{
                 bg: darkMode ? "#FFFFFF" : "#444444",
+                transform: "translateY(-2px)",
               }}
+              transition="all 0.2s ease"
               onClick={() => openPainting(focusNode)}
               borderRadius="12px"
               h="48px"
@@ -1159,15 +1475,37 @@ function SimpleStat({
     <Flex
       justify="space-between"
       align="center"
-      p={4}
+      p={3}
       border={`1px solid ${theme.border}`}
-      borderRadius="12px"
+      borderRadius="10px"
+      transition="background 0.2s ease"
+      _hover={{ bg: theme.hover }}
     >
       <Text fontSize="sm" color={theme.muted}>
         {label}
       </Text>
+      <Text fontSize="lg" fontWeight="700" fontVariantNumeric="tabular-nums">
+        {value}
+      </Text>
+    </Flex>
+  );
+}
 
-      <Text fontSize="lg" fontWeight="700">
+function MetadataRow({
+  label,
+  value,
+  theme,
+}: {
+  label: string;
+  value: string;
+  theme: typeof dark;
+}) {
+  return (
+    <Flex justify="space-between" align="start" gap={3}>
+      <Text fontSize="xs" color={theme.muted}>
+        {label}
+      </Text>
+      <Text fontSize="xs" fontWeight="600" textAlign="right">
         {value}
       </Text>
     </Flex>
@@ -1187,20 +1525,13 @@ function Instruction({
 }) {
   return (
     <HStack align="start" spacing={3}>
-      <Text
-        fontSize="xs"
-        fontWeight="800"
-        color={theme.subtle}
-        pt={1}
-      >
+      <Text fontSize="xs" fontWeight="800" color={theme.subtle} pt={1}>
         {number}
       </Text>
-
       <Box>
         <Text fontSize="sm" fontWeight="600">
           {title}
         </Text>
-
         <Text fontSize="xs" color={theme.muted} mt={1} lineHeight="1.5">
           {description}
         </Text>

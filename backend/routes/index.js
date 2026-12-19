@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 
 const router = express.Router();
 
@@ -6,5 +7,12 @@ const router = express.Router();
 router.use("/paintings", require("./paintingRoutes"));
 router.use("/categories", require("./categoryRoutes"));
 router.use("/users", require("./userRoutes"));
+
+// Graph data
+router.get("/graph.json", (req, res) => {
+    res.sendFile(
+        path.resolve(__dirname, "../data/paintings-graph.json")
+    );
+});
 
 module.exports = router;
