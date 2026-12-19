@@ -46,7 +46,9 @@ export default function Landing() {
                 <Carousel />
 
                 {/* FEATURES */}
-                <FeatureCards />
+                <Box id="features">
+                    <FeatureCards />
+                </Box>
             </Box>
         </Box>
     );

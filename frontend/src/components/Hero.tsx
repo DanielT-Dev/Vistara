@@ -13,6 +13,13 @@ const buttonBase = {
     },
 };
 
+const scrollToFeatures = () => {
+    document.getElementById("features")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+    });
+};
+
 export default function Hero() {
     const navigate = useNavigate();
 
@@ -68,6 +75,7 @@ export default function Hero() {
                     <Button
                         variant="ghost"
                         {...buttonBase}
+                        onClick={scrollToFeatures}
                     >
                         Learn more
                     </Button>
