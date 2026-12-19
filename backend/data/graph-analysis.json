@@ -1,0 +1,215 @@
+{
+  "statistics": {
+    "nodes": 24,
+    "edges": 76,
+    "density": 0.2753623188405797,
+    "connectedComponents": 1,
+    "largestComponentSize": 24,
+    "averageDegree": 6.333333333333333
+  },
+  "nodes": {
+    "6a8daf8d5beef81d2b655468": {
+      "title": "Wanderer above the Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.4483
+    },
+    "6a8daf8d5beef81d2b65546f": {
+      "title": "The Last Supper",
+      "artist": "Leonardo da Vinci",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.6238
+    },
+    "6a8daf8d5beef81d2b65545a": {
+      "title": "The Death of Socrates",
+      "artist": "Jacques-Louis David",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.7416
+    },
+    "6a8daf8d5beef81d2b65545e": {
+      "title": "The Chess Players (Die Schachspieler)",
+      "artist": "Friedrich Moritz August Retzsch",
+      "degree": 6,
+      "degreeCentrality": 0.2608695652173913,
+      "weightedDegree": 1.7978
+    },
+    "6a8daf8d5beef81d2b655461": {
+      "title": "The Knight of the White Cross",
+      "artist": "Georges-Antoine Rochegrosse",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.0266
+    },
+    "6a8daf8d5beef81d2b655471": {
+      "title": "Ivan the Terrible and His Son Ivan",
+      "artist": "Ilya Repin",
+      "degree": 6,
+      "degreeCentrality": 0.2608695652173913,
+      "weightedDegree": 1.9806
+    },
+    "6a8daf8d5beef81d2b655467": {
+      "title": "The Raft of the Medusa",
+      "artist": "Théodore Géricault",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.378
+    },
+    "6a8daf8d5beef81d2b65545c": {
+      "title": "Alexander the Great Refuses Water in the Desert",
+      "artist": "Tom Lovell",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.0648
+    },
+    "6a8daf8d5beef81d2b65546c": {
+      "title": "The Sleep of Reason Produces Monsters",
+      "artist": "Francisco Goya",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.9077
+    },
+    "6a8daf8d5beef81d2b65546d": {
+      "title": "The Kiss",
+      "artist": "Gustav Klimt",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.4909999999999999
+    },
+    "6a8daf8d5beef81d2b655470": {
+      "title": "The Creation of Adam",
+      "artist": "Michelangelo",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.4857
+    },
+    "6a8daf8d5beef81d2b655464": {
+      "title": "The Death of Marat",
+      "artist": "Jacques-Louis David",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.3531
+    },
+    "6a8daf8d5beef81d2b65545d": {
+      "title": "The Bard",
+      "artist": "Benjamin West",
+      "degree": 6,
+      "degreeCentrality": 0.2608695652173913,
+      "weightedDegree": 2.0421
+    },
+    "6a8daf8d5beef81d2b655469": {
+      "title": "The Nightmare",
+      "artist": "Henry Fuseli",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.4665
+    },
+    "6a8daf8d5beef81d2b65545b": {
+      "title": "Reply of the Zaporozhian Cossacks",
+      "artist": "Ilya Repin",
+      "degree": 8,
+      "degreeCentrality": 0.34782608695652173,
+      "weightedDegree": 2.4886
+    },
+    "6a8daf8d5beef81d2b655466": {
+      "title": "Liberty Leading the People",
+      "artist": "Eugène Delacroix",
+      "degree": 8,
+      "degreeCentrality": 0.34782608695652173,
+      "weightedDegree": 2.3041
+    },
+    "6a8daf8d5beef81d2b655465": {
+      "title": "The Apotheosis of Homer",
+      "artist": "Jean-Auguste-Dominique Ingres",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.0922
+    },
+    "6a8daf8d5beef81d2b65546b": {
+      "title": "The Isle of the Dead",
+      "artist": "Arnold Böcklin",
+      "degree": 4,
+      "degreeCentrality": 0.17391304347826086,
+      "weightedDegree": 1.2692
+    },
+    "6a8daf8d5beef81d2b65546a": {
+      "title": "Ophelia",
+      "artist": "John Everett Millais",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.3168
+    },
+    "6a8daf8d5beef81d2b65546e": {
+      "title": "The Return of the Prodigal Son",
+      "artist": "Rembrandt",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.1497
+    },
+    "6a8daf8d5beef81d2b655463": {
+      "title": "The Coronation of Napoleon",
+      "artist": "Jacques-Louis David",
+      "degree": 5,
+      "degreeCentrality": 0.21739130434782608,
+      "weightedDegree": 1.8268
+    },
+    "6a8daf8d5beef81d2b65545f": {
+      "title": "Daniel in the Lion's Den",
+      "artist": "Briton Rivière",
+      "degree": 7,
+      "degreeCentrality": 0.30434782608695654,
+      "weightedDegree": 2.0064
+    },
+    "6a8daf8d5beef81d2b655462": {
+      "title": "The Oath of the Horatii",
+      "artist": "Jacques-Louis David",
+      "degree": 8,
+      "degreeCentrality": 0.34782608695652173,
+      "weightedDegree": 2.7984
+    },
+    "6a8daf8d5beef81d2b655460": {
+      "title": "The Knight in the Enchanted Garden",
+      "artist": "Armand Point",
+      "degree": 6,
+      "degreeCentrality": 0.2608695652173913,
+      "weightedDegree": 2.0654
+    }
+  },
+  "communities": {
+    "0": [
+      "6a8daf8d5beef81d2b655468",
+      "6a8daf8d5beef81d2b655467",
+      "6a8daf8d5beef81d2b65546c",
+      "6a8daf8d5beef81d2b65545d",
+      "6a8daf8d5beef81d2b655469",
+      "6a8daf8d5beef81d2b655466",
+      "6a8daf8d5beef81d2b65546a"
+    ],
+    "1": [
+      "6a8daf8d5beef81d2b65546f",
+      "6a8daf8d5beef81d2b655461",
+      "6a8daf8d5beef81d2b655471",
+      "6a8daf8d5beef81d2b65545c",
+      "6a8daf8d5beef81d2b655470",
+      "6a8daf8d5beef81d2b65545b",
+      "6a8daf8d5beef81d2b65546e",
+      "6a8daf8d5beef81d2b65545f"
+    ],
+    "2": [
+      "6a8daf8d5beef81d2b65545a",
+      "6a8daf8d5beef81d2b655464",
+      "6a8daf8d5beef81d2b655465",
+      "6a8daf8d5beef81d2b655463",
+      "6a8daf8d5beef81d2b655462"
+    ],
+    "3": [
+      "6a8daf8d5beef81d2b65545e",
+      "6a8daf8d5beef81d2b65546d",
+      "6a8daf8d5beef81d2b65546b",
+      "6a8daf8d5beef81d2b655460"
+    ]
+  },
+  "modularity": 0.4841325307968965
+}

@@ -1,0 +1,808 @@
+{
+  "nodes": [
+    {
+      "id": "6a8daf8d5beef81d2b655468",
+      "title": "Wanderer above the Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "year": 1818,
+      "tags": [
+        "Romanticism",
+        "Sublime",
+        "Solitude"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546f",
+      "title": "The Last Supper",
+      "artist": "Leonardo da Vinci",
+      "year": 1498,
+      "tags": [
+        "Renaissance",
+        "Biblical",
+        "Betrayal"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655459"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545a",
+      "title": "The Death of Socrates",
+      "artist": "Jacques-Louis David",
+      "year": 1787,
+      "tags": [
+        "Neoclassicism",
+        "Philosophy",
+        "Stoicism"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655453",
+        "6a8daf8d5beef81d2b655454"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545e",
+      "title": "The Chess Players (Die Schachspieler)",
+      "artist": "Friedrich Moritz August Retzsch",
+      "year": 1890,
+      "tags": [
+        "Symbolism",
+        "Allegory",
+        "Morality"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655458"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655461",
+      "title": "The Knight of the White Cross",
+      "artist": "Georges-Antoine Rochegrosse",
+      "year": 1885,
+      "tags": [
+        "Medieval",
+        "Chivalry",
+        "Religious"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655456",
+        "6a8daf8d5beef81d2b655459"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655471",
+      "title": "Ivan the Terrible and His Son Ivan",
+      "artist": "Ilya Repin",
+      "year": 1885,
+      "tags": [
+        "Realism",
+        "Russian History",
+        "Tragedy"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655455",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655467",
+      "title": "The Raft of the Medusa",
+      "artist": "Théodore Géricault",
+      "year": 1819,
+      "tags": [
+        "Romanticism",
+        "Shipwreck",
+        "Tragedy"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545c",
+      "title": "Alexander the Great Refuses Water in the Desert",
+      "artist": "Tom Lovell",
+      "year": 1960,
+      "tags": [
+        "Realism",
+        "Alexander",
+        "Morality"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546c",
+      "title": "The Sleep of Reason Produces Monsters",
+      "artist": "Francisco Goya",
+      "year": 1799,
+      "tags": [
+        "Romanticism",
+        "Los Caprichos",
+        "Enlightenment",
+        "Satire"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546d",
+      "title": "The Kiss",
+      "artist": "Gustav Klimt",
+      "year": 1908,
+      "tags": [
+        "Symbolism",
+        "Love",
+        "Art Nouveau"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655458"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655470",
+      "title": "The Creation of Adam",
+      "artist": "Michelangelo",
+      "year": 1511,
+      "tags": [
+        "Renaissance",
+        "Creation",
+        "Sistine Chapel"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655459"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655464",
+      "title": "The Death of Marat",
+      "artist": "Jacques-Louis David",
+      "year": 1793,
+      "tags": [
+        "Neoclassicism",
+        "Revolution",
+        "Martyrdom"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655453",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545d",
+      "title": "The Bard",
+      "artist": "Benjamin West",
+      "year": 1785,
+      "tags": [
+        "Romanticism",
+        "Music",
+        "Myth"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655469",
+      "title": "The Nightmare",
+      "artist": "Henry Fuseli",
+      "year": 1781,
+      "tags": [
+        "Romanticism",
+        "Gothic",
+        "Nightmare"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545b",
+      "title": "Reply of the Zaporozhian Cossacks",
+      "artist": "Ilya Repin",
+      "year": 1891,
+      "tags": [
+        "Realism",
+        "Cossacks",
+        "Humor"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655455",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655466",
+      "title": "Liberty Leading the People",
+      "artist": "Eugène Delacroix",
+      "year": 1830,
+      "tags": [
+        "Romanticism",
+        "Revolution",
+        "Liberty"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655465",
+      "title": "The Apotheosis of Homer",
+      "artist": "Jean-Auguste-Dominique Ingres",
+      "year": 1827,
+      "tags": [
+        "Neoclassicism",
+        "Homer",
+        "Allegory"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655453"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546b",
+      "title": "The Isle of the Dead",
+      "artist": "Arnold Böcklin",
+      "year": 1880,
+      "tags": [
+        "Symbolism",
+        "Death",
+        "Mystery"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655458"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546a",
+      "title": "Ophelia",
+      "artist": "John Everett Millais",
+      "year": 1852,
+      "tags": [
+        "Pre-Raphaelite",
+        "Tragedy",
+        "Shakespeare"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655457"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65546e",
+      "title": "The Return of the Prodigal Son",
+      "artist": "Rembrandt",
+      "year": 1669,
+      "tags": [
+        "Baroque",
+        "Forgiveness",
+        "Biblical"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655459"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655463",
+      "title": "The Coronation of Napoleon",
+      "artist": "Jacques-Louis David",
+      "year": 1807,
+      "tags": [
+        "Neoclassicism",
+        "Napoleon",
+        "Coronation"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655453",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b65545f",
+      "title": "Daniel in the Lion's Den",
+      "artist": "Briton Rivière",
+      "year": 1872,
+      "tags": [
+        "Biblical",
+        "Faith",
+        "Realism"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655459",
+        "6a8daf8d5beef81d2b655455"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655462",
+      "title": "The Oath of the Horatii",
+      "artist": "Jacques-Louis David",
+      "year": 1784,
+      "tags": [
+        "Neoclassicism",
+        "Patriotism",
+        "Roman Legend"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655453",
+        "6a8daf8d5beef81d2b655456"
+      ]
+    },
+    {
+      "id": "6a8daf8d5beef81d2b655460",
+      "title": "The Knight in the Enchanted Garden",
+      "artist": "Armand Point",
+      "year": 1895,
+      "tags": [
+        "Symbolism",
+        "Fantasy",
+        "Nature"
+      ],
+      "categories": [
+        "6a8daf8d5beef81d2b655458"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b655467",
+      "weight": 0.3953,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b655469",
+      "weight": 0.3876,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b65546c",
+      "weight": 0.385,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b65545d",
+      "weight": 0.3771,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.3764,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.2841,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655468",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.2428,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546f",
+      "target": "6a8daf8d5beef81d2b655470",
+      "weight": 0.434,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546f",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.4072,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546f",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.3205,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546f",
+      "target": "6a8daf8d5beef81d2b655461",
+      "weight": 0.2633,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546f",
+      "target": "6a8daf8d5beef81d2b65546d",
+      "weight": 0.1988,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545a",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.4005,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545a",
+      "target": "6a8daf8d5beef81d2b655465",
+      "weight": 0.3898,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545a",
+      "target": "6a8daf8d5beef81d2b655464",
+      "weight": 0.3884,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545a",
+      "target": "6a8daf8d5beef81d2b655463",
+      "weight": 0.3203,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545a",
+      "target": "6a8daf8d5beef81d2b65545e",
+      "weight": 0.2426,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545e",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.3752,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545e",
+      "target": "6a8daf8d5beef81d2b65546d",
+      "weight": 0.36,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545e",
+      "target": "6a8daf8d5beef81d2b65546b",
+      "weight": 0.3472,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545e",
+      "target": "6a8daf8d5beef81d2b655465",
+      "weight": 0.2482,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545e",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.2246,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.4181,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b65545c",
+      "weight": 0.286,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b65545b",
+      "weight": 0.2758,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.2656,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.26,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655461",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.2578,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b65545b",
+      "weight": 0.4998,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b65545c",
+      "weight": 0.3466,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.3095,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.3079,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.2693,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655471",
+      "target": "6a8daf8d5beef81d2b655464",
+      "weight": 0.2475,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.382,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b65545d",
+      "weight": 0.3561,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b65546c",
+      "weight": 0.348,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b655469",
+      "weight": 0.3436,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.343,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655467",
+      "target": "6a8daf8d5beef81d2b65546b",
+      "weight": 0.21,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545c",
+      "target": "6a8daf8d5beef81d2b65545b",
+      "weight": 0.3645,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545c",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.3012,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545c",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.2622,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545c",
+      "target": "6a8daf8d5beef81d2b655464",
+      "weight": 0.2532,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545c",
+      "target": "6a8daf8d5beef81d2b655463",
+      "weight": 0.2511,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546c",
+      "target": "6a8daf8d5beef81d2b655469",
+      "weight": 0.5061,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546c",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.3442,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546c",
+      "target": "6a8daf8d5beef81d2b65545d",
+      "weight": 0.3244,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546d",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.3953,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546d",
+      "target": "6a8daf8d5beef81d2b65546b",
+      "weight": 0.3312,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546d",
+      "target": "6a8daf8d5beef81d2b655470",
+      "weight": 0.2057,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655470",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.3522,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655470",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.263,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655470",
+      "target": "6a8daf8d5beef81d2b655465",
+      "weight": 0.2308,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655464",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.4364,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655464",
+      "target": "6a8daf8d5beef81d2b655463",
+      "weight": 0.4313,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655464",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.3204,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655464",
+      "target": "6a8daf8d5beef81d2b655465",
+      "weight": 0.2759,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545d",
+      "target": "6a8daf8d5beef81d2b655469",
+      "weight": 0.3602,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545d",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.3355,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545d",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.2888,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655469",
+      "target": "6a8daf8d5beef81d2b65546a",
+      "weight": 0.3677,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655469",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.28,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655469",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.2213,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545b",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.2956,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545b",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.2936,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545b",
+      "target": "6a8daf8d5beef81d2b65546e",
+      "weight": 0.2615,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545b",
+      "target": "6a8daf8d5beef81d2b655466",
+      "weight": 0.2537,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65545b",
+      "target": "6a8daf8d5beef81d2b655465",
+      "weight": 0.2441,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655466",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.2685,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655465",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.3531,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655465",
+      "target": "6a8daf8d5beef81d2b655463",
+      "weight": 0.3503,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546b",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.3808,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546a",
+      "target": "6a8daf8d5beef81d2b655460",
+      "weight": 0.2532,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b65546e",
+      "target": "6a8daf8d5beef81d2b65545f",
+      "weight": 0.3363,
+      "type": "semantic"
+    },
+    {
+      "source": "6a8daf8d5beef81d2b655463",
+      "target": "6a8daf8d5beef81d2b655462",
+      "weight": 0.4738,
+      "type": "semantic"
+    }
+  ]
+}

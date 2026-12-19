@@ -1,0 +1,65 @@
+VISTARA - PAINTING SIMILARITY AND GRAPH PIPELINE
+
+Run all commands from the backend directory.
+
+FIRST-TIME SETUP
+
+1.  Create a Python virtual environment:
+
+    python -m venv .venv
+
+2.  Activate it (Windows PowerShell / Command Prompt):
+
+    .venv
+
+3.  Install Python dependencies:
+
+    pip install -r requirements.txt
+
+RUN THE FULL PIPELINE
+
+Whenever you want to regenerate the embeddings, painting relationships,
+graph export, and graph analysis, activate the virtual environment and
+run:
+
+python scripts/ml/generateEmbeddings.py 
+npm run similarity
+npm run export:graph python scripts/graph/analyzeGraph.py
+python scripts/graph/analyzeGraph.py
+
+RUN THE PIPELINE WITHOUT REGENERATING EMBEDDINGS
+
+If the paintings and their text/images have not changed, their
+embeddings can be reused. Activate the environment and run:
+
+.venv 
+npm run similarity 
+npm run export:graph 
+python scripts/graph/analyzeGraph.py
+
+WHEN YOU OPEN A NEW TERMINAL
+
+You do not need to reinstall the dependencies. Just activate the
+existing virtual environment:
+
+.venv
+
+OUTPUT FILES
+
+The pipeline generates:
+
+MongoDB: semanticEmbedding visualEmbedding relatedPaintings
+
+data/paintings-graph.json data/graph-analysis.json
+
+NOTES
+
+-   Run commands from the backend directory.
+-   Keep the backend .env file configured with MONGODB_URI (or
+    MONGO_URI).
+-   MONGODB_DB is needed by the Python script only if the MongoDB URI
+    does not already specify a database.
+-   The first embedding-generation run downloads the pretrained models.
+    Later runs reuse the cached models.
+-   Embedding generation can take considerably longer than the other
+    steps.
