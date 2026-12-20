@@ -1,215 +1,509 @@
 {
   "statistics": {
-    "nodes": 24,
-    "edges": 76,
-    "density": 0.2753623188405797,
-    "connectedComponents": 1,
-    "largestComponentSize": 24,
-    "averageDegree": 6.333333333333333
+    "nodes": 60,
+    "edges": 172,
+    "density": 0.09717514124293786,
+    "connectedComponents": 2,
+    "largestComponentSize": 59,
+    "averageDegree": 5.733333333333333
   },
   "nodes": {
-    "6a8daf8d5beef81d2b655468": {
-      "title": "Wanderer above the Sea of Fog",
-      "artist": "Caspar David Friedrich",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.4483
-    },
-    "6a8daf8d5beef81d2b65546f": {
-      "title": "The Last Supper",
-      "artist": "Leonardo da Vinci",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.6238
-    },
-    "6a8daf8d5beef81d2b65545a": {
+    "6b27b99bd9db6b9a22e10c1a": {
       "title": "The Death of Socrates",
       "artist": "Jacques-Louis David",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.7416
-    },
-    "6a8daf8d5beef81d2b65545e": {
-      "title": "The Chess Players (Die Schachspieler)",
-      "artist": "Friedrich Moritz August Retzsch",
       "degree": 6,
-      "degreeCentrality": 0.2608695652173913,
-      "weightedDegree": 1.7978
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.9705
     },
-    "6a8daf8d5beef81d2b655461": {
-      "title": "The Knight of the White Cross",
-      "artist": "Georges-Antoine Rochegrosse",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.0266
-    },
-    "6a8daf8d5beef81d2b655471": {
-      "title": "Ivan the Terrible and His Son Ivan",
-      "artist": "Ilya Repin",
-      "degree": 6,
-      "degreeCentrality": 0.2608695652173913,
-      "weightedDegree": 1.9806
-    },
-    "6a8daf8d5beef81d2b655467": {
-      "title": "The Raft of the Medusa",
-      "artist": "Théodore Géricault",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.378
-    },
-    "6a8daf8d5beef81d2b65545c": {
-      "title": "Alexander the Great Refuses Water in the Desert",
-      "artist": "Tom Lovell",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.0648
-    },
-    "6a8daf8d5beef81d2b65546c": {
-      "title": "The Sleep of Reason Produces Monsters",
-      "artist": "Francisco Goya",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.9077
-    },
-    "6a8daf8d5beef81d2b65546d": {
-      "title": "The Kiss",
-      "artist": "Gustav Klimt",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.4909999999999999
-    },
-    "6a8daf8d5beef81d2b655470": {
-      "title": "The Creation of Adam",
-      "artist": "Michelangelo",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.4857
-    },
-    "6a8daf8d5beef81d2b655464": {
-      "title": "The Death of Marat",
-      "artist": "Jacques-Louis David",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.3531
-    },
-    "6a8daf8d5beef81d2b65545d": {
-      "title": "The Bard",
-      "artist": "Benjamin West",
-      "degree": 6,
-      "degreeCentrality": 0.2608695652173913,
-      "weightedDegree": 2.0421
-    },
-    "6a8daf8d5beef81d2b655469": {
-      "title": "The Nightmare",
-      "artist": "Henry Fuseli",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.4665
-    },
-    "6a8daf8d5beef81d2b65545b": {
+    "6b27b99bd9db6b9a22e10c1b": {
       "title": "Reply of the Zaporozhian Cossacks",
       "artist": "Ilya Repin",
-      "degree": 8,
-      "degreeCentrality": 0.34782608695652173,
-      "weightedDegree": 2.4886
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.6023
     },
-    "6a8daf8d5beef81d2b655466": {
-      "title": "Liberty Leading the People",
-      "artist": "Eugène Delacroix",
-      "degree": 8,
-      "degreeCentrality": 0.34782608695652173,
-      "weightedDegree": 2.3041
+    "6b27b99bd9db6b9a22e10c1c": {
+      "title": "Alexander the Great Refuses Water in the Desert",
+      "artist": "Tom Lovell",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.5385
     },
-    "6a8daf8d5beef81d2b655465": {
+    "6b27b99bd9db6b9a22e10c1d": {
+      "title": "The Bard",
+      "artist": "Benjamin West",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.8196
+    },
+    "6b27b99bd9db6b9a22e10c1e": {
+      "title": "The Chess Players",
+      "artist": "Friedrich Moritz August Retzsch",
+      "degree": 3,
+      "degreeCentrality": 0.05084745762711865,
+      "weightedDegree": 1.0596999999999999
+    },
+    "6b27b99bd9db6b9a22e10c1f": {
+      "title": "Daniel in the Lion's Den",
+      "artist": "Briton Rivière",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.3502
+    },
+    "6b27b99bd9db6b9a22e10c20": {
+      "title": "The Knight in the Enchanted Garden",
+      "artist": "Armand Point",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.4164
+    },
+    "6b27b99bd9db6b9a22e10c21": {
+      "title": "The Knight of the White Cross",
+      "artist": "Georges-Antoine Rochegrosse",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.049
+    },
+    "6b27b99bd9db6b9a22e10c22": {
+      "title": "The Oath of the Horatii",
+      "artist": "Jacques-Louis David",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.1853
+    },
+    "6b27b99bd9db6b9a22e10c23": {
+      "title": "The Coronation of Napoleon",
+      "artist": "Jacques-Louis David",
+      "degree": 4,
+      "degreeCentrality": 0.06779661016949153,
+      "weightedDegree": 1.5283
+    },
+    "6b27b99bd9db6b9a22e10c24": {
+      "title": "The Death of Marat",
+      "artist": "Jacques-Louis David",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.7324
+    },
+    "6b27b99bd9db6b9a22e10c25": {
       "title": "The Apotheosis of Homer",
       "artist": "Jean-Auguste-Dominique Ingres",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.0922
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.5997
     },
-    "6a8daf8d5beef81d2b65546b": {
+    "6b27b99bd9db6b9a22e10c26": {
+      "title": "Liberty Leading the People",
+      "artist": "Eugène Delacroix",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.0072
+    },
+    "6b27b99bd9db6b9a22e10c27": {
+      "title": "The Raft of the Medusa",
+      "artist": "Théodore Géricault",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 3.0787
+    },
+    "6b27b99bd9db6b9a22e10c28": {
+      "title": "The Ninth Wave",
+      "artist": "Ivan Aivazovsky",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.6932
+    },
+    "6b27b99bd9db6b9a22e10c29": {
+      "title": "The Nightmare",
+      "artist": "Henry Fuseli",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.8538
+    },
+    "6b27b99bd9db6b9a22e10c2a": {
+      "title": "Ophelia",
+      "artist": "John Everett Millais",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.8071
+    },
+    "6b27b99bd9db6b9a22e10c2b": {
       "title": "The Isle of the Dead",
       "artist": "Arnold Böcklin",
       "degree": 4,
-      "degreeCentrality": 0.17391304347826086,
-      "weightedDegree": 1.2692
+      "degreeCentrality": 0.06779661016949153,
+      "weightedDegree": 1.3852
     },
-    "6a8daf8d5beef81d2b65546a": {
-      "title": "Ophelia",
-      "artist": "John Everett Millais",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.3168
+    "6b27b99bd9db6b9a22e10c2c": {
+      "title": "The Sleep of Reason Produces Monsters",
+      "artist": "Francisco Goya",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.8156
     },
-    "6a8daf8d5beef81d2b65546e": {
+    "6b27b99bd9db6b9a22e10c2d": {
+      "title": "The Kiss",
+      "artist": "Gustav Klimt",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.8191
+    },
+    "6b27b99bd9db6b9a22e10c2e": {
       "title": "The Return of the Prodigal Son",
       "artist": "Rembrandt",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.1497
-    },
-    "6a8daf8d5beef81d2b655463": {
-      "title": "The Coronation of Napoleon",
-      "artist": "Jacques-Louis David",
-      "degree": 5,
-      "degreeCentrality": 0.21739130434782608,
-      "weightedDegree": 1.8268
-    },
-    "6a8daf8d5beef81d2b65545f": {
-      "title": "Daniel in the Lion's Den",
-      "artist": "Briton Rivière",
-      "degree": 7,
-      "degreeCentrality": 0.30434782608695654,
-      "weightedDegree": 2.0064
-    },
-    "6a8daf8d5beef81d2b655462": {
-      "title": "The Oath of the Horatii",
-      "artist": "Jacques-Louis David",
       "degree": 8,
-      "degreeCentrality": 0.34782608695652173,
-      "weightedDegree": 2.7984
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.6237
     },
-    "6a8daf8d5beef81d2b655460": {
-      "title": "The Knight in the Enchanted Garden",
-      "artist": "Armand Point",
+    "6b27b99bd9db6b9a22e10c2f": {
+      "title": "The Last Supper",
+      "artist": "Leonardo da Vinci",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.1886
+    },
+    "6b27b99bd9db6b9a22e10c30": {
+      "title": "The Creation of Adam",
+      "artist": "Michelangelo",
       "degree": 6,
-      "degreeCentrality": 0.2608695652173913,
-      "weightedDegree": 2.0654
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.7773999999999999
+    },
+    "6b27b99bd9db6b9a22e10c31": {
+      "title": "Ivan the Terrible and His Son Ivan",
+      "artist": "Ilya Repin",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.2548
+    },
+    "6b27b99bd9db6b9a22e10c32": {
+      "title": "The Starry Night",
+      "artist": "Vincent van Gogh",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.6673
+    },
+    "6b27b99bd9db6b9a22e10c33": {
+      "title": "The Great Wave off Kanagawa",
+      "artist": "Katsushika Hokusai",
+      "degree": 1,
+      "degreeCentrality": 0.01694915254237288,
+      "weightedDegree": 0.3332
+    },
+    "6b27b99bd9db6b9a22e10c34": {
+      "title": "The Persistence of Memory",
+      "artist": "Salvador Dalí",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.3699
+    },
+    "6b27b99bd9db6b9a22e10c35": {
+      "title": "Guernica",
+      "artist": "Pablo Picasso",
+      "degree": 4,
+      "degreeCentrality": 0.06779661016949153,
+      "weightedDegree": 1.1687
+    },
+    "6b27b99bd9db6b9a22e10c36": {
+      "title": "Girl with a Pearl Earring",
+      "artist": "Johannes Vermeer",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.231
+    },
+    "6b27b99bd9db6b9a22e10c37": {
+      "title": "The Birth of Venus",
+      "artist": "Sandro Botticelli",
+      "degree": 3,
+      "degreeCentrality": 0.05084745762711865,
+      "weightedDegree": 0.7519
+    },
+    "6b27b99bd9db6b9a22e10c38": {
+      "title": "American Gothic",
+      "artist": "Grant Wood",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 1.9603
+    },
+    "6b27b99bd9db6b9a22e10c39": {
+      "title": "The Garden of Earthly Delights",
+      "artist": "Hieronymus Bosch",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.7107
+    },
+    "6b27b99bd9db6b9a22e10c3a": {
+      "title": "The Scream",
+      "artist": "Edvard Munch",
+      "degree": 0,
+      "degreeCentrality": 0.0,
+      "weightedDegree": 0
+    },
+    "6b27b99bd9db6b9a22e10c3b": {
+      "title": "The Night Watch",
+      "artist": "Rembrandt",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.0278
+    },
+    "6b27b99bd9db6b9a22e10c3c": {
+      "title": "The Arnolfini Portrait",
+      "artist": "Jan van Eyck",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.4041
+    },
+    "6b27b99bd9db6b9a22e10c3d": {
+      "title": "The School of Athens",
+      "artist": "Raphael",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.3561
+    },
+    "6b27b99bd9db6b9a22e10c3e": {
+      "title": "Las Meninas",
+      "artist": "Diego Velázquez",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.4466
+    },
+    "6b27b99bd9db6b9a22e10c3f": {
+      "title": "The Calling of Saint Matthew",
+      "artist": "Caravaggio",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.5335
+    },
+    "6b27b99bd9db6b9a22e10c40": {
+      "title": "The Hay Wain",
+      "artist": "John Constable",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.9553
+    },
+    "6b27b99bd9db6b9a22e10c41": {
+      "title": "Impression, Sunrise",
+      "artist": "Claude Monet",
+      "degree": 4,
+      "degreeCentrality": 0.06779661016949153,
+      "weightedDegree": 1.3101
+    },
+    "6b27b99bd9db6b9a22e10c42": {
+      "title": "A Sunday Afternoon on the Island of La Grande Jatte",
+      "artist": "Georges Seurat",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.7146
+    },
+    "6b27b99bd9db6b9a22e10c43": {
+      "title": "The Sleeping Gypsy",
+      "artist": "Henri Rousseau",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.8243
+    },
+    "6b27b99bd9db6b9a22e10c44": {
+      "title": "The Son of Man",
+      "artist": "René Magritte",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.0784
+    },
+    "6b27b99bd9db6b9a22e10c45": {
+      "title": "Nighthawks",
+      "artist": "Edward Hopper",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.7031
+    },
+    "6b27b99bd9db6b9a22e10c46": {
+      "title": "The Two Fridas",
+      "artist": "Frida Kahlo",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.4057
+    },
+    "6b27b99bd9db6b9a22e10c47": {
+      "title": "The Night Café",
+      "artist": "Vincent van Gogh",
+      "degree": 8,
+      "degreeCentrality": 0.13559322033898305,
+      "weightedDegree": 2.946
+    },
+    "6b27b99bd9db6b9a22e10c48": {
+      "title": "The Third of May 1808",
+      "artist": "Francisco Goya",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 2.0549
+    },
+    "6b27b99bd9db6b9a22e10c49": {
+      "title": "The Swing",
+      "artist": "Jean-Honoré Fragonard",
+      "degree": 2,
+      "degreeCentrality": 0.03389830508474576,
+      "weightedDegree": 0.5075000000000001
+    },
+    "6b27b99bd9db6b9a22e10c4a": {
+      "title": "Wanderer above a Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.8015
+    },
+    "6b27b99bd9db6b9a22e10c4b": {
+      "title": "The Fighting Temeraire",
+      "artist": "J. M. W. Turner",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.5215
+    },
+    "6b27b99bd9db6b9a22e10c4c": {
+      "title": "The Gleaners",
+      "artist": "Jean-François Millet",
+      "degree": 4,
+      "degreeCentrality": 0.06779661016949153,
+      "weightedDegree": 1.2242
+    },
+    "6b27b99bd9db6b9a22e10c4d": {
+      "title": "The Luncheon of the Boating Party",
+      "artist": "Pierre-Auguste Renoir",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.5849
+    },
+    "6b27b99bd9db6b9a22e10c4e": {
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.8696
+    },
+    "6b27b99bd9db6b9a22e10c4f": {
+      "title": "Composition VIII",
+      "artist": "Wassily Kandinsky",
+      "degree": 6,
+      "degreeCentrality": 0.1016949152542373,
+      "weightedDegree": 1.7629
+    },
+    "6b27b99bd9db6b9a22e10c50": {
+      "title": "Broadway Boogie Woogie",
+      "artist": "Piet Mondrian",
+      "degree": 2,
+      "degreeCentrality": 0.03389830508474576,
+      "weightedDegree": 0.7187
+    },
+    "6b27b99bd9db6b9a22e10c51": {
+      "title": "Campbell's Soup Cans",
+      "artist": "Andy Warhol",
+      "degree": 2,
+      "degreeCentrality": 0.03389830508474576,
+      "weightedDegree": 0.4391
+    },
+    "6b27b99bd9db6b9a22e10c52": {
+      "title": "The Treachery of Images",
+      "artist": "René Magritte",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.0699
+    },
+    "6b27b99bd9db6b9a22e10c53": {
+      "title": "The Milkmaid",
+      "artist": "Johannes Vermeer",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.6534
+    },
+    "6b27b99bd9db6b9a22e10c54": {
+      "title": "The Wanderer",
+      "artist": "Thomas Cole",
+      "degree": 7,
+      "degreeCentrality": 0.11864406779661017,
+      "weightedDegree": 2.8607
+    },
+    "6b27b99bd9db6b9a22e10c55": {
+      "title": "The Great Red Dragon and the Woman Clothed with the Sun",
+      "artist": "William Blake",
+      "degree": 5,
+      "degreeCentrality": 0.0847457627118644,
+      "weightedDegree": 1.5539
     }
   },
   "communities": {
-    "0": [
-      "6a8daf8d5beef81d2b655468",
-      "6a8daf8d5beef81d2b655467",
-      "6a8daf8d5beef81d2b65546c",
-      "6a8daf8d5beef81d2b65545d",
-      "6a8daf8d5beef81d2b655469",
-      "6a8daf8d5beef81d2b655466",
-      "6a8daf8d5beef81d2b65546a"
-    ],
     "1": [
-      "6a8daf8d5beef81d2b65546f",
-      "6a8daf8d5beef81d2b655461",
-      "6a8daf8d5beef81d2b655471",
-      "6a8daf8d5beef81d2b65545c",
-      "6a8daf8d5beef81d2b655470",
-      "6a8daf8d5beef81d2b65545b",
-      "6a8daf8d5beef81d2b65546e",
-      "6a8daf8d5beef81d2b65545f"
+      "6b27b99bd9db6b9a22e10c1a",
+      "6b27b99bd9db6b9a22e10c1b",
+      "6b27b99bd9db6b9a22e10c1c",
+      "6b27b99bd9db6b9a22e10c22",
+      "6b27b99bd9db6b9a22e10c23",
+      "6b27b99bd9db6b9a22e10c24",
+      "6b27b99bd9db6b9a22e10c25",
+      "6b27b99bd9db6b9a22e10c31",
+      "6b27b99bd9db6b9a22e10c35",
+      "6b27b99bd9db6b9a22e10c3d",
+      "6b27b99bd9db6b9a22e10c45",
+      "6b27b99bd9db6b9a22e10c4c"
     ],
     "2": [
-      "6a8daf8d5beef81d2b65545a",
-      "6a8daf8d5beef81d2b655464",
-      "6a8daf8d5beef81d2b655465",
-      "6a8daf8d5beef81d2b655463",
-      "6a8daf8d5beef81d2b655462"
+      "6b27b99bd9db6b9a22e10c1d",
+      "6b27b99bd9db6b9a22e10c21",
+      "6b27b99bd9db6b9a22e10c26",
+      "6b27b99bd9db6b9a22e10c27",
+      "6b27b99bd9db6b9a22e10c28",
+      "6b27b99bd9db6b9a22e10c29",
+      "6b27b99bd9db6b9a22e10c2a",
+      "6b27b99bd9db6b9a22e10c2c",
+      "6b27b99bd9db6b9a22e10c33",
+      "6b27b99bd9db6b9a22e10c40",
+      "6b27b99bd9db6b9a22e10c48",
+      "6b27b99bd9db6b9a22e10c4a",
+      "6b27b99bd9db6b9a22e10c4b",
+      "6b27b99bd9db6b9a22e10c54",
+      "6b27b99bd9db6b9a22e10c55"
     ],
     "3": [
-      "6a8daf8d5beef81d2b65545e",
-      "6a8daf8d5beef81d2b65546d",
-      "6a8daf8d5beef81d2b65546b",
-      "6a8daf8d5beef81d2b655460"
+      "6b27b99bd9db6b9a22e10c1e",
+      "6b27b99bd9db6b9a22e10c20",
+      "6b27b99bd9db6b9a22e10c2b",
+      "6b27b99bd9db6b9a22e10c2d",
+      "6b27b99bd9db6b9a22e10c49"
+    ],
+    "4": [
+      "6b27b99bd9db6b9a22e10c1f",
+      "6b27b99bd9db6b9a22e10c2e",
+      "6b27b99bd9db6b9a22e10c2f",
+      "6b27b99bd9db6b9a22e10c30",
+      "6b27b99bd9db6b9a22e10c36",
+      "6b27b99bd9db6b9a22e10c37",
+      "6b27b99bd9db6b9a22e10c38",
+      "6b27b99bd9db6b9a22e10c39",
+      "6b27b99bd9db6b9a22e10c3b",
+      "6b27b99bd9db6b9a22e10c3c",
+      "6b27b99bd9db6b9a22e10c3e",
+      "6b27b99bd9db6b9a22e10c3f",
+      "6b27b99bd9db6b9a22e10c53"
+    ],
+    "6": [
+      "6b27b99bd9db6b9a22e10c32",
+      "6b27b99bd9db6b9a22e10c41",
+      "6b27b99bd9db6b9a22e10c42",
+      "6b27b99bd9db6b9a22e10c47",
+      "6b27b99bd9db6b9a22e10c4d",
+      "6b27b99bd9db6b9a22e10c4e"
+    ],
+    "5": [
+      "6b27b99bd9db6b9a22e10c34",
+      "6b27b99bd9db6b9a22e10c43",
+      "6b27b99bd9db6b9a22e10c44",
+      "6b27b99bd9db6b9a22e10c46",
+      "6b27b99bd9db6b9a22e10c4f",
+      "6b27b99bd9db6b9a22e10c50",
+      "6b27b99bd9db6b9a22e10c51",
+      "6b27b99bd9db6b9a22e10c52"
+    ],
+    "0": [
+      "6b27b99bd9db6b9a22e10c3a"
     ]
   },
-  "modularity": 0.4841325307968965
+  "modularity": 0.6109915382630966
 }

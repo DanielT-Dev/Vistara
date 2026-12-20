@@ -33,8 +33,9 @@ If the paintings and their text/images have not changed, their
 embeddings can be reused. Activate the environment and run:
 
 .venv 
-npm run similarity 
-npm run export:graph 
+python scripts/ml/generateEmbeddings.py
+npm run similarity
+npm run export:graph
 python scripts/graph/analyzeGraph.py
 
 WHEN YOU OPEN A NEW TERMINAL
