@@ -11,6 +11,10 @@ import {
     Button,
     Textarea,
     Flex,
+    Collapse,
+    Avatar,
+    Divider,
+    IconButton,
 } from "@chakra-ui/react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -26,6 +30,37 @@ const suggestedPrompts = [
     "Tell me about its symbolism",
 ];
 
+type Interpretation = {
+    id: number;
+    author: string;
+    date: string;
+    content: string;
+};
+
+const mockInterpretations: Interpretation[] = [
+    {
+        id: 1,
+        author: "Alex Morgan",
+        date: "December 18, 2026",
+        content:
+            "What I find most fascinating about this painting is the contrast between light and darkness. It almost feels like the artist is trying to capture a conflict between two different emotional states.",
+    },
+    {
+        id: 2,
+        author: "Sophie Laurent",
+        date: "December 15, 2026",
+        content:
+            "I personally interpret this as a reflection on the passage of time. There is something strangely nostalgic about the composition, almost as if we're looking at a memory rather than a real moment.",
+    },
+    {
+        id: 3,
+        author: "James Wilson",
+        date: "December 12, 2026",
+        content:
+            "The details are incredible. I think the beauty of this artwork lies in how much it leaves open to interpretation. Different people could probably see completely different stories here.",
+    },
+];
+
 export default function PaintingDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -35,6 +70,11 @@ export default function PaintingDetails() {
 
     const [question, setQuestion] = useState("");
     const [aiMessage, setAiMessage] = useState("");
+
+    const [showInterpretations, setShowInterpretations] = useState(true);
+    const [interpretation, setInterpretation] = useState("");
+    const [interpretations, setInterpretations] =
+        useState<Interpretation[]>(mockInterpretations);
 
     useEffect(() => {
         async function load() {
@@ -65,6 +105,28 @@ export default function PaintingDetails() {
         setAiMessage(
             "The AI Art Assistant is coming soon. You'll be able to explore this painting and ask questions about it here."
         );
+    };
+
+    const handleSubmitInterpretation = () => {
+        if (!interpretation.trim()) return;
+
+        const newInterpretation: Interpretation = {
+            id: Date.now(),
+            author: "You",
+            date: new Date().toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+            }),
+            content: interpretation.trim(),
+        };
+
+        setInterpretations((previous) => [
+            newInterpretation,
+            ...previous,
+        ]);
+
+        setInterpretation("");
     };
 
     if (loading) {
@@ -171,7 +233,6 @@ export default function PaintingDetails() {
                         boxShadow="lg"
                         p={{ base: 5, md: 8 }}
                     >
-                        {/* Decorative background */}
                         <Box
                             position="absolute"
                             top="-100px"
@@ -189,7 +250,6 @@ export default function PaintingDetails() {
                             spacing={6}
                             position="relative"
                         >
-                            {/* HEADER */}
                             <Flex
                                 align={{ base: "start", md: "center" }}
                                 justify="space-between"
@@ -214,7 +274,6 @@ export default function PaintingDetails() {
                                         <Heading fontSize="xl">
                                             AI Art Assistant
                                         </Heading>
-
                                         <Text
                                             fontSize="sm"
                                             color="gray.500"
@@ -248,7 +307,6 @@ export default function PaintingDetails() {
                                 context, or simply ask anything that comes to mind.
                             </Text>
 
-                            {/* SUGGESTED PROMPTS */}
                             <Box>
                                 <Text
                                     fontSize="sm"
@@ -284,7 +342,6 @@ export default function PaintingDetails() {
                                 </Flex>
                             </Box>
 
-                            {/* QUESTION INPUT */}
                             <Box>
                                 <Textarea
                                     value={question}
@@ -303,7 +360,6 @@ export default function PaintingDetails() {
                                     }}
                                     _focus={{
                                         borderColor: "purple.400",
-                                        boxShadow: "0 0 0 1px var(--chakra-colors-purple-400)",
                                         bg: "white",
                                     }}
                                 />
@@ -326,16 +382,14 @@ export default function PaintingDetails() {
                                         colorScheme="purple"
                                         borderRadius="full"
                                         px={6}
-                                        rightIcon={<Text>→</Text>}
-                                        isDisabled={!question.trim()}
                                         onClick={handleAskAI}
+                                        isDisabled={!question.trim()}
                                     >
-                                        Ask AI
+                                        Ask AI →
                                     </Button>
                                 </Flex>
                             </Box>
 
-                            {/* PLACEHOLDER RESPONSE */}
                             {aiMessage && (
                                 <Box
                                     p={4}
@@ -344,12 +398,14 @@ export default function PaintingDetails() {
                                     border="1px solid"
                                     borderColor="purple.100"
                                 >
-                                    <HStack mb={2} color="purple.700">
-                                        <Text fontWeight="600" fontSize="sm">
-                                            AI Art Assistant
-                                        </Text>
-                                    </HStack>
-
+                                    <Text
+                                        fontWeight="600"
+                                        fontSize="sm"
+                                        color="purple.700"
+                                        mb={2}
+                                    >
+                                        AI Art Assistant
+                                    </Text>
                                     <Text
                                         fontSize="sm"
                                         color="gray.700"
@@ -417,6 +473,179 @@ export default function PaintingDetails() {
                             </Text>
                         )}
                     </Grid>
+                </Box>
+
+                {/* COMMUNITY INTERPRETATIONS */}
+                <Box mt={20}>
+                    <Divider mb={8} borderColor="gray.200" />
+
+                    <Flex
+                        justify="space-between"
+                        align="center"
+                        gap={4}
+                        flexWrap="wrap"
+                    >
+                        <Box>
+                            <Heading fontSize="2xl">
+                                Community Interpretations
+                            </Heading>
+
+                            <Text
+                                color="gray.500"
+                                mt={2}
+                                fontSize="sm"
+                            >
+                                Every artwork tells a different story to everyone.
+                                Share yours.
+                            </Text>
+
+                            <Text
+                                color="gray.400"
+                                fontSize="xs"
+                                mt={2}
+                            >
+                                {interpretations.length} interpretations
+                            </Text>
+                        </Box>
+
+                        <Button
+                            variant="outline"
+                            colorScheme="gray"
+                            borderRadius="full"
+                            onClick={() =>
+                                setShowInterpretations((previous) => !previous)
+                            }
+                        >
+                            {showInterpretations
+                                ? "Hide discussions ↑"
+                                : "Show discussions ↓"}
+                        </Button>
+                    </Flex>
+
+                    <Collapse in={showInterpretations} animateOpacity>
+                        <VStack
+                            align="stretch"
+                            spacing={6}
+                            mt={8}
+                        >
+                            {/* SUBMIT INTERPRETATION */}
+                            <Box
+                                bg="white"
+                                border="1px solid"
+                                borderColor="gray.200"
+                                borderRadius="2xl"
+                                p={{ base: 5, md: 6 }}
+                                boxShadow="sm"
+                            >
+                                <Heading fontSize="lg" mb={2}>
+                                    What's your interpretation?
+                                </Heading>
+
+                                <Text
+                                    color="gray.500"
+                                    fontSize="sm"
+                                    mb={4}
+                                >
+                                    Share your thoughts, emotions, or the
+                                    meaning you see behind this artwork.
+                                </Text>
+
+                                <Textarea
+                                    value={interpretation}
+                                    onChange={(e) =>
+                                        setInterpretation(e.target.value)
+                                    }
+                                    placeholder="I think this painting represents..."
+                                    minH="120px"
+                                    resize="vertical"
+                                    borderRadius="xl"
+                                    bg="gray.50"
+                                    borderColor="gray.200"
+                                    _focus={{
+                                        borderColor: "gray.400",
+                                        bg: "white",
+                                    }}
+                                />
+
+                                <Flex
+                                    justify="flex-end"
+                                    mt={3}
+                                >
+                                    <Button
+                                        bg="gray.900"
+                                        color="white"
+                                        borderRadius="full"
+                                        px={6}
+                                        _hover={{
+                                            bg: "gray.700",
+                                        }}
+                                        isDisabled={!interpretation.trim()}
+                                        onClick={handleSubmitInterpretation}
+                                    >
+                                        Share interpretation →
+                                    </Button>
+                                </Flex>
+                            </Box>
+
+                            {/* PUBLIC INTERPRETATIONS */}
+                            <VStack align="stretch" spacing={4}>
+                                {interpretations.map((item) => (
+                                    <Box
+                                        key={item.id}
+                                        bg="white"
+                                        border="1px solid"
+                                        borderColor="gray.100"
+                                        borderRadius="xl"
+                                        p={{ base: 4, md: 6 }}
+                                    >
+                                        <HStack
+                                            align="start"
+                                            spacing={3}
+                                        >
+                                            <Avatar
+                                                name={item.author}
+                                                size="md"
+                                                bg="gray.200"
+                                                color="gray.700"
+                                            />
+
+                                            <Box flex="1">
+                                                <Flex
+                                                    justify="space-between"
+                                                    align="center"
+                                                    gap={2}
+                                                    flexWrap="wrap"
+                                                >
+                                                    <Text
+                                                        fontWeight="600"
+                                                        fontSize="sm"
+                                                    >
+                                                        {item.author}
+                                                    </Text>
+
+                                                    <Text
+                                                        color="gray.400"
+                                                        fontSize="xs"
+                                                    >
+                                                        {item.date}
+                                                    </Text>
+                                                </Flex>
+
+                                                <Text
+                                                    color="gray.700"
+                                                    lineHeight="1.8"
+                                                    mt={3}
+                                                    fontSize="sm"
+                                                >
+                                                    {item.content}
+                                                </Text>
+                                            </Box>
+                                        </HStack>
+                                    </Box>
+                                ))}
+                            </VStack>
+                        </VStack>
+                    </Collapse>
                 </Box>
 
             </Container>
