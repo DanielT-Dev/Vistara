@@ -1,13 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { getPaintings } from "../api/paintingApi";
 import { getCategories } from "../api/categoryApi";
-
-type Painting = {
-    _id?: string;
-    title: string;
-    artist: string;
-    imageUrls?: string[];
-};
 
 type Category = {
     _id: string;
@@ -15,27 +9,41 @@ type Category = {
     slug: string;
 };
 
+type Painting = {
+    _id?: string;
+    title: string;
+    artist: string;
+    imageUrls?: string[];
+    categories?: Category[];
+};
+
 export function useGalleryData(activeFilter: string, search: string) {
     const [paintings, setPaintings] = useState<Painting[]>([]);
+    const [allPaintings, setAllPaintings] = useState<Painting[]>([]);
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // categories only once
+    // Load categories and all paintings once
     useEffect(() => {
-        const loadCategories = async () => {
+        const loadInitialData = async () => {
             try {
-                const data = await getCategories();
-                setCategories(data);
+                const [categoryData, paintingData] = await Promise.all([
+                    getCategories(),
+                    getPaintings(),
+                ]);
+
+                setCategories(categoryData);
+                setAllPaintings(paintingData);
             } catch {
-                console.error("Failed to load categories");
+                console.error("Failed to load gallery data");
             }
         };
 
-        loadCategories();
+        loadInitialData();
     }, []);
 
-    // paintings
+    // Load filtered paintings
     useEffect(() => {
         let alive = true;
 
@@ -48,11 +56,9 @@ export function useGalleryData(activeFilter: string, search: string) {
 
                 const data = await getPaintings(category, search);
 
-                if (!alive) return;
-
-                setPaintings(data);
+                if (alive) setPaintings(data);
             } catch {
-                setError("Failed to load paintings");
+                if (alive) setError("Failed to load paintings");
             } finally {
                 if (alive) setLoading(false);
             }
@@ -67,6 +73,7 @@ export function useGalleryData(activeFilter: string, search: string) {
 
     return {
         paintings,
+        allPaintings,
         categories,
         loading,
         error,

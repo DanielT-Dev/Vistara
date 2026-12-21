@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
     Box,
     Container,
@@ -7,11 +8,12 @@ import {
     Input,
     InputGroup,
     InputLeftElement,
-    Grid,
     VStack,
     Image,
+    Flex,
+    IconButton,
 } from "@chakra-ui/react";
-import { SearchIcon } from "@chakra-ui/icons";
+import { SearchIcon, ChevronLeftIcon, ChevronRightIcon } from "@chakra-ui/icons";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import { useNavigate } from "react-router-dom";
@@ -53,24 +55,52 @@ export default function Gallery() {
 
     const [activeFilter, setActiveFilter] = useState("all");
     const [search, setSearch] = useState("");
+    const scrollRef = useRef<HTMLDivElement>(null);
+
+    const scrollFilters = (direction: "left" | "right") => {
+        if (!scrollRef.current) return;
+
+        scrollRef.current.scrollBy({
+            left: direction === "left" ? -250 : 250,
+            behavior: "smooth",
+        });
+    };
 
     const debouncedSearch = useDebounce(search, 350);
 
     const stableSearch = useMemo(() => debouncedSearch, [debouncedSearch]);
 
-    const { paintings, categories, loading, error } =
+    const { paintings, allPaintings, categories, loading, error } =
         useGalleryData(activeFilter, stableSearch);
 
-    const filters = useMemo(
-        () => [
-            { name: "All", slug: "all" },
-            ...categories.map((c) => ({
-                name: c.name,
-                slug: c.slug,
-            })),
-        ],
-        [categories]
-    );
+    // Category counts and sorting
+    const filters = useMemo(() => {
+        const counts = new Map<string, number>();
+
+        allPaintings.forEach((painting) => {
+            (painting.categories || []).forEach((category) => {
+                counts.set(
+                    category._id,
+                    (counts.get(category._id) || 0) + 1
+                );
+            });
+        });
+
+        return [
+            {
+                name: "All",
+                slug: "all",
+                count: allPaintings.length,
+            },
+            ...categories
+                .map((category) => ({
+                    name: category.name,
+                    slug: category.slug,
+                    count: counts.get(category._id) || 0,
+                }))
+                .sort((a, b) => b.count - a.count),
+        ];
+    }, [categories, allPaintings]);
 
     const filteredPaintings = useMemo(() => {
         if (!stableSearch) return paintings;
@@ -158,52 +188,102 @@ export default function Gallery() {
                     </VStack>
 
                     {/* FILTERS */}
-                    <Box mb={10} display="flex" justifyContent="center">
-                        <Box
-                            px={{ base: 3, md: 6 }}
-                            py={{ base: 2, md: 4 }}
+                    <Flex
+                        align="center"
+                        justify="center"
+                        gap={2}
+                        mb={10}
+                        maxW="100%"
+                    >
+                        <IconButton
+                            aria-label="Scroll filters left"
+                            icon={<ChevronLeftIcon />}
+                            onClick={() => scrollFilters("left")}
+                            variant="ghost"
                             borderRadius="full"
-                            bg="rgba(255,255,255,0.6)"
-                            backdropFilter="blur(18px)"
-                            border="1px solid rgba(0,0,0,0.06)"
-                            boxShadow="0 10px 30px rgba(0,0,0,0.05)"
-                            display="flex"
-                            gap={2}
-                            flexWrap="wrap"
-                            justifyContent="center"
-                            maxW="100%"
-                        >
-                            {filters.map((filter) => {
-                                const isActive =
-                                    activeFilter === filter.slug;
+                            color="gray.600"
+                            _hover={{ bg: "gray.200" }}
+                            flexShrink={0}
+                        />
 
-                                return (
-                                    <Box
-                                        key={filter.slug}
-                                        px={{ base: 3, md: 5 }}
-                                        py={{ base: 1, md: 2 }}
-                                        fontSize={{ base: "xs", md: "sm" }}
-                                        borderRadius="full"
-                                        cursor="pointer"
-                                        transition="all 0.25s ease"
-                                        bg={isActive ? "black" : "transparent"}
-                                        color={isActive ? "white" : "black"}
-                                        _hover={{
-                                            transform: "translateY(-1px)",
-                                            bg: isActive
-                                                ? "black"
-                                                : "gray.100",
-                                        }}
-                                        onClick={() =>
-                                            setActiveFilter(filter.slug)
-                                        }
-                                    >
-                                        {filter.name}
-                                    </Box>
-                                );
-                            })}
+                        <Box
+                            ref={scrollRef}
+                            overflowX="auto"
+                            flex="1"
+                            maxW="850px"
+                            sx={{
+                                scrollbarWidth: "none",
+                                "&::-webkit-scrollbar": {
+                                    display: "none",
+                                },
+                            }}
+                        >
+                            <Flex
+                                gap={2}
+                                width="max-content"
+                                px={2}
+                                py={2}
+                            >
+                                {filters.map((filter) => {
+                                    const isActive = activeFilter === filter.slug;
+
+                                    return (
+                                        <Box
+                                            key={filter.slug}
+                                            px={5}
+                                            py={2}
+                                            fontSize="sm"
+                                            fontWeight={isActive ? "600" : "500"}
+                                            borderRadius="full"
+                                            cursor="pointer"
+                                            whiteSpace="nowrap"
+                                            transition="all 0.25s ease"
+                                            bg={isActive ? "black" : "white"}
+                                            color={isActive ? "white" : "gray.700"}
+                                            border="1px solid"
+                                            borderColor={isActive ? "black" : "blackAlpha.100"}
+                                            boxShadow={isActive ? "md" : "none"}
+                                            _hover={{
+                                                bg: isActive ? "gray.800" : "gray.100",
+                                                transform: "translateY(-1px)",
+                                            }}
+                                            onClick={() => setActiveFilter(filter.slug)}
+                                        >
+                                            <Flex align="center" gap={2}>
+                                                <Text>{filter.name}</Text>
+
+                                                <Box
+                                                    bg={isActive ? "whiteAlpha.300" : "blackAlpha.100"}
+                                                    color={isActive ? "white" : "gray.600"}
+                                                    borderRadius="full"
+                                                    minW="24px"
+                                                    h="24px"
+                                                    display="flex"
+                                                    alignItems="center"
+                                                    justifyContent="center"
+                                                    fontSize="xs"
+                                                    fontWeight="600"
+                                                >
+                                                    {filter.count}
+                                                </Box>
+                                            </Flex>
+                                        </Box>
+                                    );
+                                })}
+                            </Flex>
                         </Box>
-                    </Box>
+
+                        <IconButton
+                            aria-label="Scroll filters right"
+                            icon={<ChevronRightIcon />}
+                            onClick={() => scrollFilters("right")}
+                            variant="ghost"
+                            borderRadius="full"
+                            color="gray.600"
+                            _hover={{ bg: "gray.200" }}
+                            flexShrink={0}
+                        />
+                    </Flex>
 
                     <Box
                         sx={{
@@ -335,7 +415,7 @@ export default function Gallery() {
                             <MotionBox
                                 key={painting._id}
                                 initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: 0 }}
+                                whileInView={{ opacity: 1, y: 1 }}
                                 viewport={{ once: true, amount: 0.25 }}
                                 transition={{
                                     duration: 0.6,
