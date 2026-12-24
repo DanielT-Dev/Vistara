@@ -70,6 +70,11 @@ type GraphStats = {
   clustering: number;
 };
 
+type PointerTarget = {
+  node: GraphNode | null;
+  link: GraphLink | null;
+};
+
 const movementColors: Record<string, string> = {
   renaissance: "#D6A75C",
   baroque: "#C17B55",
@@ -118,7 +123,7 @@ const light = {
 };
 
 function getNodeId(node: any): string {
-  return typeof node === "object" ? node.id : node;
+  return typeof node === "object" && node !== null ? node.id : node;
 }
 
 function getWeight(link: GraphLink): number {
@@ -187,14 +192,15 @@ function calculateGraphStats(graph: GraphData): GraphStats {
 
   const nodeCount = nodeIds.length;
   const edgeCount = graph.links.length;
+
   const averageDegree =
     nodeCount > 0 ? (2 * edgeCount) / nodeCount : 0;
 
   const possibleEdges = (nodeCount * (nodeCount - 1)) / 2;
+
   const density =
     possibleEdges > 0 ? edgeCount / possibleEdges : 0;
 
-  // Connected components using breadth-first search.
   const visited = new Set<string>();
   let components = 0;
 
@@ -217,7 +223,6 @@ function calculateGraphStats(graph: GraphData): GraphStats {
     }
   }
 
-  // Average local clustering coefficient.
   let clusteringTotal = 0;
 
   for (const id of nodeIds) {
@@ -251,6 +256,36 @@ function calculateGraphStats(graph: GraphData): GraphStats {
     components,
     clustering,
   };
+}
+
+function getPointToSegmentDistance(
+  pointX: number,
+  pointY: number,
+  startX: number,
+  startY: number,
+  endX: number,
+  endY: number
+): number {
+  const dx = endX - startX;
+  const dy = endY - startY;
+
+  if (dx === 0 && dy === 0) {
+    return Math.hypot(pointX - startX, pointY - startY);
+  }
+
+  const t = Math.max(
+    0,
+    Math.min(
+      1,
+      ((pointX - startX) * dx + (pointY - startY) * dy) /
+        (dx * dx + dy * dy)
+    )
+  );
+
+  const closestX = startX + t * dx;
+  const closestY = startY + t * dy;
+
+  return Math.hypot(pointX - closestX, pointY - closestY);
 }
 
 export default function GraphView() {
@@ -288,6 +323,7 @@ export default function GraphView() {
     };
 
     window.addEventListener("resize", handleResize);
+
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
@@ -317,12 +353,16 @@ export default function GraphView() {
     if (!graph || !fgRef.current) return;
 
     const charge = fgRef.current.d3Force("charge");
-    if (charge) charge.strength(isMobile ? -100 : -190);
+
+    if (charge) {
+      charge.strength(isMobile ? -180 : -300);
+    }
 
     const link = fgRef.current.d3Force("link");
+
     if (link) {
       link.distance((edge: GraphLink) =>
-        Math.max(65, 125 - getWeight(edge) * 25)
+        Math.max(90, 160 - getWeight(edge) * 25)
       );
     }
   }, [graph, isMobile]);
@@ -445,6 +485,138 @@ export default function GraphView() {
     setSearchOpen(false);
   };
 
+  // Manually identify the nearest node or link using screen coordinates.
+  // This avoids relying on the graph library's canvas hit-detection layer.
+  const findPointerTarget = (
+    clientX: number,
+    clientY: number,
+    bounds: DOMRect
+  ): PointerTarget => {
+    if (!graph || !fgRef.current) {
+      return { node: null, link: null };
+    }
+
+    const pointerX = clientX - bounds.left;
+    const pointerY = clientY - bounds.top;
+
+    let closestNode: GraphNode | null = null;
+    let closestNodeDistance = 20;
+
+    for (const node of graph.nodes) {
+      if (node.x === undefined || node.y === undefined) continue;
+
+      const screenPosition = fgRef.current.graph2ScreenCoords(
+        node.x,
+        node.y
+      );
+
+      const distance = Math.hypot(
+        pointerX - screenPosition.x,
+        pointerY - screenPosition.y
+      );
+
+      if (distance < closestNodeDistance) {
+        closestNodeDistance = distance;
+        closestNode = node;
+      }
+    }
+
+    // Nodes take priority over edges when their hit areas overlap.
+    if (closestNode) {
+      return { node: closestNode, link: null };
+    }
+
+    let closestLink: GraphLink | null = null;
+    let closestLinkDistance = 8;
+
+    for (const link of graph.links) {
+      const sourceId = getNodeId(link.source);
+      const targetId = getNodeId(link.target);
+
+      const source = graph.nodes.find((node) => node.id === sourceId);
+      const target = graph.nodes.find((node) => node.id === targetId);
+
+      if (
+        !source ||
+        !target ||
+        source.x === undefined ||
+        source.y === undefined ||
+        target.x === undefined ||
+        target.y === undefined
+      ) {
+        continue;
+      }
+
+      const sourcePosition = fgRef.current.graph2ScreenCoords(
+        source.x,
+        source.y
+      );
+
+      const targetPosition = fgRef.current.graph2ScreenCoords(
+        target.x,
+        target.y
+      );
+
+      const distance = getPointToSegmentDistance(
+        pointerX,
+        pointerY,
+        sourcePosition.x,
+        sourcePosition.y,
+        targetPosition.x,
+        targetPosition.y
+      );
+
+      if (distance < closestLinkDistance) {
+        closestLinkDistance = distance;
+        closestLink = link;
+      }
+    }
+
+    return { node: null, link: closestLink };
+  };
+
+  const handleGraphPointerMove = (event: any) => {
+    if (!graph || !fgRef.current) return;
+
+    const target = findPointerTarget(
+      event.clientX,
+      event.clientY,
+      event.currentTarget.getBoundingClientRect()
+    );
+
+    setHoverNode(target.node);
+    setHoverLink(target.link);
+  };
+
+  const handleGraphPointerLeave = () => {
+    setHoverNode(null);
+    setHoverLink(null);
+  };
+
+  const handleGraphClick = (event: any) => {
+    if (!graph || !fgRef.current) return;
+
+    const target = findPointerTarget(
+      event.clientX,
+      event.clientY,
+      event.currentTarget.getBoundingClientRect()
+    );
+
+    if (target.node) {
+      selectNode(target.node);
+      return;
+    }
+
+    if (target.link) {
+      setHoverLink(target.link);
+      setFocusNode(null);
+      return;
+    }
+
+    setFocusNode(null);
+    setHoverLink(null);
+  };
+
   if (!graph) {
     return (
       <Flex
@@ -499,6 +671,10 @@ export default function GraphView() {
         inset={0}
         right={isMobile ? 0 : `${panelWidth}px`}
         bg={theme.canvas}
+        pointerEvents="auto"
+        onPointerMove={handleGraphPointerMove}
+        onPointerLeave={handleGraphPointerLeave}
+        onClick={handleGraphClick}
       >
         <ForceGraph2D
           ref={fgRef}
@@ -509,26 +685,14 @@ export default function GraphView() {
           cooldownTicks={200}
           d3AlphaDecay={0.025}
           d3VelocityDecay={0.18}
+          autoPauseRedraw={false}
+          enablePointerInteraction={true}
           enableNodeDrag
           enableZoomInteraction
           enablePanInteraction
           minZoom={0.15}
           maxZoom={8}
           onZoom={(transform: any) => setZoomLevel(transform.k)}
-          onBackgroundClick={() => {
-            setFocusNode(null);
-            setHoverLink(null);
-          }}
-          onNodeClick={(node: any) => selectNode(node as GraphNode)}
-          onNodeRightClick={(node: any) =>
-            openPainting(node as GraphNode)
-          }
-          onNodeHover={(node: any) =>
-            setHoverNode(node as GraphNode | null)
-          }
-          onLinkHover={(link: any) =>
-            setHoverLink(link as GraphLink | null)
-          }
           nodeLabel={(node: any) => {
             const graphNode = node as GraphNode;
             const degree = nodeDegrees.get(graphNode.id) || 0;
@@ -579,19 +743,6 @@ export default function GraphView() {
               </div>
             `;
           }}
-          nodePointerAreaPaint={(
-            node: any,
-            color: string,
-            ctx: CanvasRenderingContext2D,
-            globalScale: number
-          ) => {
-            const hitRadius = 18 / Math.max(globalScale, 0.1);
-
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            ctx.arc(node.x, node.y, hitRadius, 0, Math.PI * 2);
-            ctx.fill();
-          }}
           nodeCanvasObject={(
             node: any,
             ctx: CanvasRenderingContext2D,
@@ -616,7 +767,6 @@ export default function GraphView() {
             ctx.save();
             ctx.globalAlpha = opacity;
 
-            // Outer glow.
             if (selected || hovered) {
               ctx.beginPath();
               ctx.arc(
@@ -630,13 +780,11 @@ export default function GraphView() {
               ctx.fill();
             }
 
-            // Node halo.
             ctx.beginPath();
             ctx.arc(node.x, node.y, radius + 4, 0, Math.PI * 2);
             ctx.fillStyle = color + "25";
             ctx.fill();
 
-            // Main node.
             ctx.beginPath();
             ctx.arc(
               node.x,
@@ -656,7 +804,6 @@ export default function GraphView() {
               ctx.stroke();
             }
 
-            // Connection count displayed at higher zoom levels.
             if (selected || hovered || globalScale > 2.2) {
               const fontSize = 9 / globalScale;
 
@@ -672,7 +819,6 @@ export default function GraphView() {
               );
             }
 
-            // Painting title.
             if (selected || hovered || globalScale > 1.15) {
               const fontSize = 12 / globalScale;
 
@@ -1058,6 +1204,7 @@ export default function GraphView() {
         borderLeft={isMobile ? "none" : `1px solid ${theme.border}`}
         borderTop={isMobile ? `1px solid ${theme.border}` : "none"}
         zIndex={15}
+        pointerEvents="auto"
         overflowY="auto"
         boxShadow={theme.shadow}
         p={{ base: 4, md: 6 }}
@@ -1224,7 +1371,6 @@ export default function GraphView() {
           </VStack>
         ) : (
           <VStack align="stretch" spacing={5}>
-            {/* SELECTED ARTWORK IMAGE */}
             <Image
               src={getImage(focusNode)}
               alt={focusNode.title}
@@ -1238,7 +1384,6 @@ export default function GraphView() {
               _hover={{ transform: "scale(1.015)" }}
             />
 
-            {/* ARTWORK DETAILS */}
             <Box>
               <HStack mb={3} spacing={2} wrap="wrap">
                 <Badge
@@ -1273,7 +1418,6 @@ export default function GraphView() {
               </Text>
             </Box>
 
-            {/* RELEVANT METADATA */}
             <Box bg={theme.elevated} borderRadius="12px" p={3}>
               <Text
                 fontSize="10px"
@@ -1304,7 +1448,6 @@ export default function GraphView() {
               </VStack>
             </Box>
 
-            {/* DESCRIPTION */}
             {focusNode.description && (
               <Box>
                 <Text fontSize="10px" fontWeight="800" color={theme.muted} mb={2}>
@@ -1316,7 +1459,6 @@ export default function GraphView() {
               </Box>
             )}
 
-            {/* TAGS */}
             {(focusNode.tags || []).length > 0 && (
               <Box>
                 <Text fontSize="10px" fontWeight="800" color={theme.muted} mb={3}>
@@ -1343,7 +1485,6 @@ export default function GraphView() {
 
             <Divider borderColor={theme.border} />
 
-            {/* RELATED PAINTINGS */}
             <Box>
               <Flex justify="space-between" align="center" mb={3}>
                 <Text fontSize="10px" fontWeight="800" color={theme.muted}>
@@ -1360,7 +1501,7 @@ export default function GraphView() {
                 </Text>
               ) : (
                 <VStack align="stretch" spacing={2}>
-                  {connections.map((connection, index) => (
+                  {connections.map((connection) => (
                     <Box
                       key={connection.painting.id}
                       as="button"
