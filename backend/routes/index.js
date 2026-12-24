@@ -7,6 +7,7 @@ const router = express.Router();
 router.use("/paintings", require("./paintingRoutes"));
 router.use("/categories", require("./categoryRoutes"));
 router.use("/users", require("./userRoutes"));
+router.use("/interpretations", require("./interpretationRoutes"));
 
 // Graph data
 router.get("/graph.json", (req, res) => {

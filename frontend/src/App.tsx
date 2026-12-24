@@ -31,12 +31,7 @@ export default function App() {
         }
 
         try {
-            dispatch(
-                initializeAuth({
-                    token,
-                    user: JSON.parse(user),
-                })
-            );
+            dispatch(initializeAuth(JSON.parse(user)));
         } catch (err) {
             console.error("Failed to restore authentication");
 

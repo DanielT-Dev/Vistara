@@ -14,14 +14,37 @@ import {
     Collapse,
     Avatar,
     Divider,
+    AlertDialog,
+    AlertDialogBody,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogContent,
+    AlertDialogOverlay,
     IconButton,
 } from "@chakra-ui/react";
+import {
+    EditIcon,
+    DeleteIcon,
+    CheckIcon,
+    CloseIcon,
+    ChevronLeftIcon,
+    ChevronRightIcon,
+} from "@chakra-ui/icons";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getPaintingById } from "../api/paintingApi";
+import {
+    getInterpretationsByPainting,
+    createInterpretation,
+    updateInterpretation,
+    deleteInterpretation,
+} from "../api/interpretationApi";
+import type { Interpretation } from "../api/interpretationApi";
+import { useAppSelector } from "../hooks/useAppDispatch";
 
 const MotionBox = motion.create(Box);
+const INTERPRETATIONS_PER_PAGE = 4;
 
 const suggestedPrompts = [
     "Describe this painting",
@@ -30,40 +53,35 @@ const suggestedPrompts = [
     "Tell me about its symbolism",
 ];
 
-type Interpretation = {
-    id: number;
-    author: string;
-    date: string;
-    content: string;
-};
-
-const mockInterpretations: Interpretation[] = [
-    {
-        id: 1,
-        author: "Alex Morgan",
-        date: "December 18, 2026",
-        content:
-            "What I find most fascinating about this painting is the contrast between light and darkness. It almost feels like the artist is trying to capture a conflict between two different emotional states.",
-    },
-    {
-        id: 2,
-        author: "Sophie Laurent",
-        date: "December 15, 2026",
-        content:
-            "I personally interpret this as a reflection on the passage of time. There is something strangely nostalgic about the composition, almost as if we're looking at a memory rather than a real moment.",
-    },
-    {
-        id: 3,
-        author: "James Wilson",
-        date: "December 12, 2026",
-        content:
-            "The details are incredible. I think the beauty of this artwork lies in how much it leaves open to interpretation. Different people could probably see completely different stories here.",
-    },
+const avatarColors = [
+    { bg: "#E11D48", color: "#FFFFFF" },
+    { bg: "#2563EB", color: "#FFFFFF" },
+    { bg: "#059669", color: "#FFFFFF" },
+    { bg: "#9333EA", color: "#FFFFFF" },
+    { bg: "#D97706", color: "#FFFFFF" },
+    { bg: "#0891B2", color: "#FFFFFF" },
+    { bg: "#4F46E5", color: "#FFFFFF" },
+    { bg: "#65A30D", color: "#FFFFFF" },
+    { bg: "#C026D3", color: "#FFFFFF" },
+    { bg: "#475569", color: "#FFFFFF" },
 ];
+
+const getAvatarColors = (username: string) => {
+    const hash = username
+        .split("")
+        .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
+    return avatarColors[hash % avatarColors.length];
+};
 
 export default function PaintingDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
+
+    const user = useAppSelector((state) => state.auth.user);
+    const isAuthenticated = useAppSelector(
+        (state) => state.auth.isAuthenticated
+    );
 
     const [painting, setPainting] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -73,9 +91,50 @@ export default function PaintingDetails() {
 
     const [showInterpretations, setShowInterpretations] = useState(true);
     const [interpretation, setInterpretation] = useState("");
-    const [interpretations, setInterpretations] =
-        useState<Interpretation[]>(mockInterpretations);
+    const [interpretations, setInterpretations] = useState<Interpretation[]>([]);
+    const [interpretationsLoading, setInterpretationsLoading] = useState(true);
+    const [interpretationSubmitting, setInterpretationSubmitting] = useState(false);
+    const [interpretationError, setInterpretationError] = useState("");
 
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const [editingInterpretationId, setEditingInterpretationId] =
+        useState<string | null>(null);
+    const [editingContent, setEditingContent] = useState("");
+    const [updatingInterpretation, setUpdatingInterpretation] = useState(false);
+
+    const [selectedInterpretation, setSelectedInterpretation] =
+        useState<Interpretation | null>(null);
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+    const [deletingInterpretation, setDeletingInterpretation] = useState(false);
+
+    const cancelRef = useRef<HTMLButtonElement>(null);
+
+    const totalPages = Math.ceil(
+        interpretations.length / INTERPRETATIONS_PER_PAGE
+    );
+
+    // Prioritize the logged-in user's interpretations, then sort by newest.
+    const sortedInterpretations = [...interpretations].sort((a, b) => {
+        const aIsOwner = user?.id === a.author._id;
+        const bIsOwner = user?.id === b.author._id;
+
+        if (aIsOwner !== bIsOwner) {
+            return aIsOwner ? -1 : 1;
+        }
+
+        return (
+            new Date(b.createdAt).getTime() -
+            new Date(a.createdAt).getTime()
+        );
+    });
+
+    const paginatedInterpretations = sortedInterpretations.slice(
+        (currentPage - 1) * INTERPRETATIONS_PER_PAGE,
+        currentPage * INTERPRETATIONS_PER_PAGE
+    );
+
+    // LOAD PAINTING
     useEffect(() => {
         async function load() {
             if (!id) return;
@@ -94,6 +153,45 @@ export default function PaintingDetails() {
         load();
     }, [id]);
 
+    // LOAD COMMUNITY INTERPRETATIONS
+    useEffect(() => {
+        if (!id) return;
+
+        let cancelled = false;
+
+        async function loadInterpretations() {
+            setInterpretationsLoading(true);
+            setInterpretationError("");
+            setCurrentPage(1);
+
+            try {
+                const data = await getInterpretationsByPainting(id!);
+
+                if (!cancelled) {
+                    setInterpretations(data);
+                }
+            } catch (error) {
+                console.error("Failed to load interpretations:", error);
+
+                if (!cancelled) {
+                    setInterpretationError(
+                        "Failed to load community interpretations."
+                    );
+                }
+            } finally {
+                if (!cancelled) {
+                    setInterpretationsLoading(false);
+                }
+            }
+        }
+
+        loadInterpretations();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [id]);
+
     const handlePromptClick = (prompt: string) => {
         setQuestion(prompt);
         setAiMessage("");
@@ -107,26 +205,141 @@ export default function PaintingDetails() {
         );
     };
 
-    const handleSubmitInterpretation = () => {
-        if (!interpretation.trim()) return;
+    // SUBMIT COMMUNITY INTERPRETATION
+    const handleSubmitInterpretation = async () => {
+        if (!id || !interpretation.trim() || !isAuthenticated) return;
 
-        const newInterpretation: Interpretation = {
-            id: Date.now(),
-            author: "You",
-            date: new Date().toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-            }),
-            content: interpretation.trim(),
-        };
+        setInterpretationSubmitting(true);
+        setInterpretationError("");
 
-        setInterpretations((previous) => [
-            newInterpretation,
-            ...previous,
-        ]);
+        try {
+            const created = await createInterpretation(
+                id,
+                interpretation.trim()
+            );
 
-        setInterpretation("");
+            setInterpretations((previous) => [created, ...previous]);
+            setCurrentPage(1);
+            setInterpretation("");
+        } catch (error) {
+            console.error("Failed to submit interpretation:", error);
+
+            setInterpretationError(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to submit interpretation."
+            );
+        } finally {
+            setInterpretationSubmitting(false);
+        }
+    };
+
+    // START EDITING
+    const handleStartEditing = (item: Interpretation) => {
+        setEditingInterpretationId(item._id);
+        setEditingContent(item.content);
+        setInterpretationError("");
+    };
+
+    // CANCEL EDITING
+    const handleCancelEditing = () => {
+        if (updatingInterpretation) return;
+
+        setEditingInterpretationId(null);
+        setEditingContent("");
+    };
+
+    // SAVE EDITED INTERPRETATION
+    const handleSaveEditing = async (id: string) => {
+        if (!editingContent.trim() || editingContent.length > 1000) return;
+
+        setUpdatingInterpretation(true);
+        setInterpretationError("");
+
+        try {
+            const updated = await updateInterpretation(
+                id,
+                editingContent.trim()
+            );
+
+            setInterpretations((previous) =>
+                previous.map((item) =>
+                    item._id === id ? updated : item
+                )
+            );
+
+            setEditingInterpretationId(null);
+            setEditingContent("");
+        } catch (error) {
+            console.error("Failed to update interpretation:", error);
+
+            setInterpretationError(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to update interpretation."
+            );
+        } finally {
+            setUpdatingInterpretation(false);
+        }
+    };
+
+    // OPEN DELETE CONFIRMATION
+    const handleOpenDeleteDialog = (item: Interpretation) => {
+        setSelectedInterpretation(item);
+        setDeleteDialogOpen(true);
+    };
+
+    // CLOSE DELETE CONFIRMATION
+    const handleCloseDeleteDialog = () => {
+        if (deletingInterpretation) return;
+
+        setDeleteDialogOpen(false);
+        setSelectedInterpretation(null);
+    };
+
+    // CONFIRM DELETE COMMUNITY INTERPRETATION
+    const handleConfirmDeleteInterpretation = async () => {
+        if (!selectedInterpretation) return;
+
+        setDeletingInterpretation(true);
+        setInterpretationError("");
+
+        try {
+            await deleteInterpretation(selectedInterpretation._id);
+
+            const remainingCount = interpretations.length - 1;
+            const newTotalPages = Math.ceil(
+                remainingCount / INTERPRETATIONS_PER_PAGE
+            );
+
+            setInterpretations((previous) =>
+                previous.filter(
+                    (item) => item._id !== selectedInterpretation._id
+                )
+            );
+
+            setCurrentPage((previous) =>
+                Math.min(previous, Math.max(1, newTotalPages))
+            );
+
+            if (editingInterpretationId === selectedInterpretation._id) {
+                setEditingInterpretationId(null);
+                setEditingContent("");
+            }
+
+            setDeleteDialogOpen(false);
+            setSelectedInterpretation(null);
+        } catch (error) {
+            console.error("Failed to delete interpretation:", error);
+
+            setInterpretationError(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to delete interpretation."
+            );
+        } finally {
+            setDeletingInterpretation(false);
+        }
     };
 
     if (loading) {
@@ -504,7 +717,10 @@ export default function PaintingDetails() {
                                 fontSize="xs"
                                 mt={2}
                             >
-                                {interpretations.length} interpretations
+                                {interpretations.length}{" "}
+                                {interpretations.length === 1
+                                    ? "interpretation"
+                                    : "interpretations"}
                             </Text>
                         </Box>
 
@@ -529,126 +745,355 @@ export default function PaintingDetails() {
                             mt={8}
                         >
                             {/* SUBMIT INTERPRETATION */}
-                            <Box
-                                bg="white"
-                                border="1px solid"
-                                borderColor="gray.200"
-                                borderRadius="2xl"
-                                p={{ base: 5, md: 6 }}
-                                boxShadow="sm"
-                            >
-                                <Heading fontSize="lg" mb={2}>
-                                    What's your interpretation?
-                                </Heading>
-
-                                <Text
-                                    color="gray.500"
-                                    fontSize="sm"
-                                    mb={4}
-                                >
-                                    Share your thoughts, emotions, or the
-                                    meaning you see behind this artwork.
-                                </Text>
-
-                                <Textarea
-                                    value={interpretation}
-                                    onChange={(e) =>
-                                        setInterpretation(e.target.value)
-                                    }
-                                    placeholder="I think this painting represents..."
-                                    minH="120px"
-                                    resize="vertical"
-                                    borderRadius="xl"
-                                    bg="gray.50"
+                            {isAuthenticated && (
+                                <Box
+                                    bg="white"
+                                    border="1px solid"
                                     borderColor="gray.200"
-                                    _focus={{
-                                        borderColor: "gray.400",
-                                        bg: "white",
-                                    }}
-                                />
-
-                                <Flex
-                                    justify="flex-end"
-                                    mt={3}
+                                    borderRadius="2xl"
+                                    p={{ base: 5, md: 6 }}
+                                    boxShadow="sm"
                                 >
-                                    <Button
-                                        bg="gray.900"
-                                        color="white"
-                                        borderRadius="full"
-                                        px={6}
-                                        _hover={{
-                                            bg: "gray.700",
-                                        }}
-                                        isDisabled={!interpretation.trim()}
-                                        onClick={handleSubmitInterpretation}
+                                    <Heading fontSize="lg" mb={2}>
+                                        What's your interpretation?
+                                    </Heading>
+
+                                    <Text
+                                        color="gray.500"
+                                        fontSize="sm"
+                                        mb={4}
                                     >
-                                        Share interpretation →
-                                    </Button>
-                                </Flex>
-                            </Box>
+                                        Share your thoughts, emotions, or the
+                                        meaning you see behind this artwork.
+                                    </Text>
+
+                                    <Textarea
+                                        value={interpretation}
+                                        onChange={(e) =>
+                                            setInterpretation(e.target.value)
+                                        }
+                                        placeholder="I think this painting represents..."
+                                        minH="120px"
+                                        maxLength={1000}
+                                        resize="vertical"
+                                        borderRadius="xl"
+                                        bg="gray.50"
+                                        borderColor="gray.200"
+                                        _focus={{
+                                            borderColor: "gray.400",
+                                            bg: "white",
+                                        }}
+                                    />
+
+                                    <Text
+                                        fontSize="xs"
+                                        color="gray.400"
+                                        textAlign="right"
+                                        mt={1}
+                                    >
+                                        {interpretation.length}/1000
+                                    </Text>
+
+                                    <Flex
+                                        justify="flex-end"
+                                        mt={3}
+                                    >
+                                        <Button
+                                            bg="gray.900"
+                                            color="white"
+                                            borderRadius="full"
+                                            px={6}
+                                            _hover={{
+                                                bg: "gray.700",
+                                            }}
+                                            isDisabled={
+                                                !interpretation.trim() ||
+                                                interpretationSubmitting ||
+                                                interpretation.length > 1000
+                                            }
+                                            isLoading={interpretationSubmitting}
+                                            onClick={handleSubmitInterpretation}
+                                        >
+                                            Share interpretation →
+                                        </Button>
+                                    </Flex>
+                                </Box>
+                            )}
+
+                            {/* INTERPRETATION ERRORS */}
+                            {interpretationError && (
+                                <Text color="red.500" fontSize="sm">
+                                    {interpretationError}
+                                </Text>
+                            )}
 
                             {/* PUBLIC INTERPRETATIONS */}
                             <VStack align="stretch" spacing={4}>
-                                {interpretations.map((item) => (
-                                    <Box
-                                        key={item.id}
-                                        bg="white"
-                                        border="1px solid"
-                                        borderColor="gray.100"
-                                        borderRadius="xl"
-                                        p={{ base: 4, md: 6 }}
-                                    >
-                                        <HStack
-                                            align="start"
-                                            spacing={3}
-                                        >
-                                            <Avatar
-                                                name={item.author}
-                                                size="md"
-                                                bg="gray.200"
-                                                color="gray.700"
-                                            />
+                                {interpretationsLoading ? (
+                                    <Text color="gray.500">
+                                        Loading interpretations...
+                                    </Text>
+                                ) : interpretations.length === 0 ? (
+                                    <Text color="gray.500">
+                                        No interpretations yet. Be the first
+                                        to share your thoughts!
+                                    </Text>
+                                ) : (
+                                    paginatedInterpretations.map((item) => {
+                                        const isOwner =
+                                            user?.id === item.author._id;
+                                        const isEditing =
+                                            editingInterpretationId === item._id;
 
-                                            <Box flex="1">
-                                                <Flex
-                                                    justify="space-between"
-                                                    align="center"
-                                                    gap={2}
-                                                    flexWrap="wrap"
+                                        return (
+                                            <Box
+                                                key={item._id}
+                                                bg="white"
+                                                border="1px solid"
+                                                borderColor="gray.100"
+                                                borderRadius="xl"
+                                                p={{ base: 4, md: 6 }}
+                                            >
+                                                <HStack
+                                                    align="start"
+                                                    spacing={3}
                                                 >
-                                                    <Text
+                                                    <Avatar
+                                                        name={item.author.username}
+                                                        size="md"
+                                                        bg={getAvatarColors(item.author.username).bg}
+                                                        color={getAvatarColors(item.author.username).color}
                                                         fontWeight="600"
-                                                        fontSize="sm"
-                                                    >
-                                                        {item.author}
-                                                    </Text>
+                                                    />
 
-                                                    <Text
-                                                        color="gray.400"
-                                                        fontSize="xs"
-                                                    >
-                                                        {item.date}
-                                                    </Text>
-                                                </Flex>
+                                                    <Box flex="1">
+                                                        <Flex
+                                                            justify="space-between"
+                                                            align="center"
+                                                            gap={2}
+                                                            flexWrap="wrap"
+                                                        >
+                                                            <Text
+                                                                fontWeight="600"
+                                                                fontSize="sm"
+                                                            >
+                                                                {item.author.username}
+                                                            </Text>
 
-                                                <Text
-                                                    color="gray.700"
-                                                    lineHeight="1.8"
-                                                    mt={3}
-                                                    fontSize="sm"
-                                                >
-                                                    {item.content}
-                                                </Text>
+                                                            <HStack spacing={3}>
+                                                                <Text
+                                                                    color="gray.400"
+                                                                    fontSize="xs"
+                                                                >
+                                                                    {new Date(
+                                                                        item.updatedAt
+                                                                    ).toLocaleDateString(
+                                                                        "en-US",
+                                                                        {
+                                                                            month: "long",
+                                                                            day: "numeric",
+                                                                            year: "numeric",
+                                                                        }
+                                                                    )}
+                                                                    {item.updatedAt !==
+                                                                        item.createdAt &&
+                                                                        " · Edited"}
+                                                                </Text>
+
+                                                                {isOwner &&
+                                                                    !isEditing && (
+                                                                        <HStack spacing={1}>
+                                                                            <IconButton
+                                                                                aria-label="Edit interpretation"
+                                                                                icon={<EditIcon />}
+                                                                                size="sm"
+                                                                                variant="ghost"
+                                                                                colorScheme="blue"
+                                                                                onClick={() =>
+                                                                                    handleStartEditing(
+                                                                                        item
+                                                                                    )
+                                                                                }
+                                                                            />
+
+                                                                            <IconButton
+                                                                                aria-label="Delete interpretation"
+                                                                                icon={<DeleteIcon />}
+                                                                                size="sm"
+                                                                                variant="ghost"
+                                                                                colorScheme="red"
+                                                                                onClick={() =>
+                                                                                    handleOpenDeleteDialog(
+                                                                                        item
+                                                                                    )
+                                                                                }
+                                                                            />
+                                                                        </HStack>
+                                                                    )}
+                                                            </HStack>
+                                                        </Flex>
+
+                                                        {isEditing ? (
+                                                            <Box mt={3}>
+                                                                <Textarea
+                                                                    value={editingContent}
+                                                                    onChange={(e) =>
+                                                                        setEditingContent(
+                                                                            e.target.value
+                                                                        )
+                                                                    }
+                                                                    maxLength={1000}
+                                                                    minH="120px"
+                                                                    resize="vertical"
+                                                                    borderRadius="lg"
+                                                                />
+
+                                                                <Text
+                                                                    fontSize="xs"
+                                                                    color="gray.400"
+                                                                    textAlign="right"
+                                                                    mt={1}
+                                                                >
+                                                                    {editingContent.length}/1000
+                                                                </Text>
+
+                                                                <Flex
+                                                                    justify="flex-end"
+                                                                    gap={2}
+                                                                    mt={3}
+                                                                >
+                                                                    <Button
+                                                                        size="sm"
+                                                                        variant="ghost"
+                                                                        leftIcon={<CloseIcon />}
+                                                                        onClick={handleCancelEditing}
+                                                                        isDisabled={updatingInterpretation}
+                                                                    >
+                                                                        Cancel
+                                                                    </Button>
+
+                                                                    <Button
+                                                                        size="sm"
+                                                                        colorScheme="blue"
+                                                                        leftIcon={<CheckIcon />}
+                                                                        onClick={() =>
+                                                                            handleSaveEditing(
+                                                                                item._id
+                                                                            )
+                                                                        }
+                                                                        isLoading={updatingInterpretation}
+                                                                        isDisabled={
+                                                                            !editingContent.trim() ||
+                                                                            editingContent.length > 1000
+                                                                        }
+                                                                    >
+                                                                        Save changes
+                                                                    </Button>
+                                                                </Flex>
+                                                            </Box>
+                                                        ) : (
+                                                            <Text
+                                                                color="gray.700"
+                                                                lineHeight="1.8"
+                                                                mt={3}
+                                                                fontSize="sm"
+                                                                whiteSpace="pre-wrap"
+                                                            >
+                                                                {item.content}
+                                                            </Text>
+                                                        )}
+                                                    </Box>
+                                                </HStack>
                                             </Box>
-                                        </HStack>
-                                    </Box>
-                                ))}
+                                        );
+                                    })
+                                )}
                             </VStack>
+
+                            {/* PAGINATION */}
+                            {!interpretationsLoading && (
+                                <Flex
+                                    justify="center"
+                                    align="center"
+                                    gap={4}
+                                    mt={2}
+                                >
+                                    <IconButton
+                                        aria-label="Previous page"
+                                        icon={<ChevronLeftIcon />}
+                                        variant="outline"
+                                        size="sm"
+                                        borderRadius="full"
+                                        isDisabled={currentPage <= 1 || totalPages === 0}
+                                        onClick={() =>
+                                            setCurrentPage((previous) => Math.max(1, previous - 1))
+                                        }
+                                    />
+
+                                    <Text fontSize="sm" color="gray.600">
+                                        Page {currentPage} of {Math.max(1, totalPages)}
+                                    </Text>
+
+                                    <IconButton
+                                        aria-label="Next page"
+                                        icon={<ChevronRightIcon />}
+                                        variant="outline"
+                                        size="sm"
+                                        borderRadius="full"
+                                        isDisabled={currentPage >= totalPages || totalPages === 0}
+                                        onClick={() =>
+                                            setCurrentPage((previous) =>
+                                                Math.min(totalPages, previous + 1)
+                                            )
+                                        }
+                                    />
+                                </Flex>
+                            )}
                         </VStack>
                     </Collapse>
                 </Box>
-
             </Container>
+
+            {/* DELETE CONFIRMATION DIALOG */}
+            <AlertDialog
+                isOpen={deleteDialogOpen}
+                leastDestructiveRef={cancelRef}
+                onClose={handleCloseDeleteDialog}
+                isCentered
+            >
+                <AlertDialogOverlay>
+                    <AlertDialogContent borderRadius="xl">
+                        <AlertDialogHeader fontSize="lg" fontWeight="600">
+                            Delete interpretation?
+                        </AlertDialogHeader>
+
+                        <AlertDialogBody color="gray.600">
+                            Are you sure you want to delete this interpretation?
+                            This action cannot be undone.
+                        </AlertDialogBody>
+
+                        <AlertDialogFooter gap={3}>
+                            <Button
+                                ref={cancelRef}
+                                variant="outline"
+                                onClick={handleCloseDeleteDialog}
+                                isDisabled={deletingInterpretation}
+                            >
+                                Cancel
+                            </Button>
+
+                            <Button
+                                colorScheme="red"
+                                onClick={handleConfirmDeleteInterpretation}
+                                isLoading={deletingInterpretation}
+                                loadingText="Deleting"
+                            >
+                                Delete
+                            </Button>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialogOverlay>
+            </AlertDialog>
         </Box>
     );
 }
