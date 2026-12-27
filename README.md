@@ -16,6 +16,34 @@ Combining modern web technologies, natural language processing, computer vision,
 - **AI Interpretation Analysis** – Receive AI-generated constructive feedback on personal interpretations, including their strengths, connections to visual evidence, alternative perspectives, and overall coherence.
 - **User Authentication** – Secure JWT-based authentication and user-specific functionality.
 
+## Screenshots
+
+### Landing Page
+![Painting Gallery](screenshots/landing.png)
+
+### Painting Gallery
+![Painting Gallery](screenshots/gallery.png)
+
+### Painting Exploration
+![Painting Details](screenshots/painting-details-1.png)
+![Painting Details](screenshots/painting-details-2.png)
+
+### AI Art Assistant
+![AI Art Assistant](screenshots/ai-assistant.png)
+
+### Related Works
+![Similarity Graph](screenshots/related-works.png)
+
+### Community Interpretations
+![Similarity Graph](screenshots/community-interpretations.png)
+
+### Interactive Similarity Graph
+![Similarity Graph](screenshots/similarity-graph-1.png)
+
+![Similarity Graph](screenshots/similarity-graph-2.png)
+
+![Similarity Graph](screenshots/similarity-graph-3.png)
+
 # AI-Based Painting Similarity and Relationship Graph Construction
 
 ## 1. Introduction
