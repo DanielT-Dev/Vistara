@@ -1,17 +1,19 @@
 # Vistara
 
-Vistara is an interactive art discovery platform that allows users to explore a curated collection of famous paintings, share personal interpretations, and discover connections between artworks through machine learning and similarity analysis.
+Vistara is an interactive art discovery platform that allows users to explore a curated collection of famous paintings, share personal interpretations, and discover connections between artworks through machine learning and AI-powered analysis.
 
-Combining web technologies, natural language processing, and computer vision, Vistara offers an engaging way to explore art beyond traditional galleries.
+Combining modern web technologies, natural language processing, computer vision, and generative AI, Vistara offers an engaging way to explore art beyond traditional galleries.
 
 ## Features
 
 - **Painting Gallery** – Browse a collection of famous paintings with search, filtering, and infinite scroll pagination.
 - **Painting Exploration** – View individual artworks and their associated information.
-- **Community Interpretations** – Write, publish, and explore interpretations shared by other users.
+- **Community Interpretations** – Write, publish, edit, and explore interpretations shared by other users.
 - **Related Paintings** – Discover visually and semantically similar artworks using multiple similarity algorithms.
 - **AI-Powered Similarity Analysis** – Explore painting relationships using TF-IDF, cosine similarity, Jaccard similarity, BERT-based NLP, and CLIP image embeddings.
 - **Interactive Similarity Graph** – Visualize relationships across the entire painting dataset through an interactive force-directed graph.
+- **AI Art Assistant** – Interact with an AI-powered assistant to explore individual paintings through predefined prompts or custom questions. Receive explanations of artistic styles, visual details, symbolism, and overall meaning, grounded in painting metadata and visual content.
+- **AI Interpretation Analysis** – Receive AI-generated constructive feedback on personal interpretations, including their strengths, connections to visual evidence, alternative perspectives, and overall coherence.
 - **User Authentication** – Secure JWT-based authentication and user-specific functionality.
 
 # AI-Based Painting Similarity and Relationship Graph Construction
