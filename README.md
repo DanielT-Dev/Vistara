@@ -1,3 +1,19 @@
+# Vistara
+
+Vistara is an interactive art discovery platform that allows users to explore a curated collection of famous paintings, share personal interpretations, and discover connections between artworks through machine learning and similarity analysis.
+
+Combining web technologies, natural language processing, and computer vision, Vistara offers an engaging way to explore art beyond traditional galleries.
+
+## Features
+
+- **Painting Gallery** – Browse a collection of famous paintings with search, filtering, and infinite scroll pagination.
+- **Painting Exploration** – View individual artworks and their associated information.
+- **Community Interpretations** – Write, publish, and explore interpretations shared by other users.
+- **Related Paintings** – Discover visually and semantically similar artworks using multiple similarity algorithms.
+- **AI-Powered Similarity Analysis** – Explore painting relationships using TF-IDF, cosine similarity, Jaccard similarity, BERT-based NLP, and CLIP image embeddings.
+- **Interactive Similarity Graph** – Visualize relationships across the entire painting dataset through an interactive force-directed graph.
+- **User Authentication** – Secure JWT-based authentication and user-specific functionality.
+
 # AI-Based Painting Similarity and Relationship Graph Construction
 
 ## 1. Introduction
