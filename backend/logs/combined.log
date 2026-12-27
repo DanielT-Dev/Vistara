@@ -2615,3 +2615,92 @@ CastError: Cast to [ObjectId] failed for value "[\n' +
 [2026-11-29 18:14:51] INFO: Server running on http://localhost:5000
 [2026-11-29 18:14:56] INFO: GET /api/users/me [33m401[39m 4ms {"meta":{}}
 [2026-11-29 18:14:56] INFO: GET /api/users/me [33m401[39m 0ms {"meta":{}}
+[2026-12-27 15:42:38] INFO: Connected to MongoDB
+[2026-12-27 15:42:38] INFO: Server running on http://localhost:5000
+[2026-12-27 15:42:48] INFO: POST /api/ai/ask [32m200[39m 4039ms {"meta":{}}
+[2026-12-27 16:00:58] INFO: Connected to MongoDB
+[2026-12-27 16:00:58] INFO: Server running on http://localhost:5000
+[2026-12-27 16:01:06] INFO: GET /api/users/me [36m304[39m 70ms {"meta":{}}
+[2026-12-27 16:01:06] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96a2"}
+[2026-12-27 16:01:06] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96a2"}
+[2026-12-27 16:01:06] INFO: GET /api/users/me [36m304[39m 52ms {"meta":{}}
+[2026-12-27 16:01:06] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96a2","count":10}
+[2026-12-27 16:01:06] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96a2 [36m304[39m 136ms {"meta":{}}
+[2026-12-27 16:01:06] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96a2"}
+[2026-12-27 16:01:06] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96a2","count":10}
+[2026-12-27 16:01:06] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96a2 [36m304[39m 127ms {"meta":{}}
+[2026-12-27 16:01:06] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96a2","title":"The Death of Socrates","relatedCount":7}
+[2026-12-27 16:01:06] INFO: GET /api/paintings/6b298a0eb66e69e12acc96a2 [36m304[39m 398ms {"meta":{}}
+[2026-12-27 16:01:06] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96a2"}
+[2026-12-27 16:01:06] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96a2","title":"The Death of Socrates","relatedCount":7}
+[2026-12-27 16:01:06] INFO: GET /api/paintings/6b298a0eb66e69e12acc96a2 [36m304[39m 180ms {"meta":{}}
+[2026-12-27 16:02:35] INFO: POST /api/ai/analyze-interpretation [32m200[39m 4567ms {"meta":{}}
+[2026-12-27 16:03:22] INFO: Interpretation created successfully {"interpretationId":"6b311aaa0bcc76e75b24cf42","paintingId":"6b298a0eb66e69e12acc96a2","userId":"6a569e7ac1a855b377fa02b9"}
+[2026-12-27 16:03:22] INFO: POST /api/interpretations [32m201[39m 168ms {"meta":{}}
+[2026-12-27 16:03:26] INFO: Interpretation deleted successfully {"interpretationId":"6b311aaa0bcc76e75b24cf42","userId":"6a569e7ac1a855b377fa02b9"}
+[2026-12-27 16:03:26] INFO: DELETE /api/interpretations/6b311aaa0bcc76e75b24cf42 [32m200[39m 88ms {"meta":{}}
+[2026-12-27 16:03:30] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96aa"}
+[2026-12-27 16:03:30] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96aa"}
+[2026-12-27 16:03:30] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96aa","count":10}
+[2026-12-27 16:03:30] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96aa [32m200[39m 131ms {"meta":{}}
+[2026-12-27 16:03:30] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96aa"}
+[2026-12-27 16:03:30] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96aa","title":"The Oath of the Horatii","relatedCount":7}
+[2026-12-27 16:03:30] INFO: GET /api/paintings/6b298a0eb66e69e12acc96aa [32m200[39m 205ms {"meta":{}}
+[2026-12-27 16:03:30] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96aa"}
+[2026-12-27 16:03:31] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96aa","count":10}
+[2026-12-27 16:03:31] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96aa [36m304[39m 170ms {"meta":{}}
+[2026-12-27 16:03:31] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96aa","title":"The Oath of the Horatii","relatedCount":7}
+[2026-12-27 16:03:31] INFO: GET /api/paintings/6b298a0eb66e69e12acc96aa [36m304[39m 182ms {"meta":{}}
+[2026-12-27 16:04:56] INFO: POST /api/ai/ask [32m200[39m 4331ms {"meta":{}}
+[2026-12-27 16:06:02] INFO: POST /api/ai/ask [32m200[39m 3054ms {"meta":{}}
+[2026-12-27 16:06:24] INFO: Fetching all categories
+[2026-12-27 16:06:24] INFO: Fetching paintings {}
+[2026-12-27 16:06:24] INFO: Categories fetched successfully {"count":22}
+[2026-12-27 16:06:24] INFO: GET /api/categories [36m304[39m 44ms {"meta":{}}
+[2026-12-27 16:06:24] INFO: Fetching all categories
+[2026-12-27 16:06:24] INFO: Categories fetched successfully {"count":22}
+[2026-12-27 16:06:24] INFO: GET /api/categories [36m304[39m 41ms {"meta":{}}
+[2026-12-27 16:06:24] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:24] INFO: GET /api/paintings? [36m304[39m 333ms {"meta":{}}
+[2026-12-27 16:06:24] INFO: Fetching paintings {}
+[2026-12-27 16:06:24] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:24] INFO: GET /api/paintings? [36m304[39m 316ms {"meta":{}}
+[2026-12-27 16:06:24] INFO: Fetching paintings {}
+[2026-12-27 16:06:25] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:25] INFO: GET /api/paintings? [36m304[39m 252ms {"meta":{}}
+[2026-12-27 16:06:25] INFO: Fetching paintings {}
+[2026-12-27 16:06:25] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:25] INFO: GET /api/paintings? [36m304[39m 276ms {"meta":{}}
+[2026-12-27 16:06:27] INFO: GET /api/graph.json [36m304[39m 0ms {"meta":{}}
+[2026-12-27 16:06:27] INFO: GET /api/graph.json [36m304[39m 0ms {"meta":{}}
+[2026-12-27 16:06:37] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96d4"}
+[2026-12-27 16:06:37] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96d4"}
+[2026-12-27 16:06:37] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96d4","count":10}
+[2026-12-27 16:06:37] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96d4 [32m200[39m 118ms {"meta":{}}
+[2026-12-27 16:06:37] INFO: Fetching painting interpretations {"paintingId":"6b298a0eb66e69e12acc96d4"}
+[2026-12-27 16:06:37] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96d4","title":"The Gleaners","relatedCount":7}
+[2026-12-27 16:06:37] INFO: GET /api/paintings/6b298a0eb66e69e12acc96d4 [32m200[39m 145ms {"meta":{}}
+[2026-12-27 16:06:37] INFO: Fetching painting {"paintingId":"6b298a0eb66e69e12acc96d4"}
+[2026-12-27 16:06:37] INFO: Painting interpretations fetched successfully {"paintingId":"6b298a0eb66e69e12acc96d4","count":10}
+[2026-12-27 16:06:37] INFO: GET /api/interpretations/painting/6b298a0eb66e69e12acc96d4 [36m304[39m 106ms {"meta":{}}
+[2026-12-27 16:06:37] INFO: Painting fetched successfully {"paintingId":"6b298a0eb66e69e12acc96d4","title":"The Gleaners","relatedCount":7}
+[2026-12-27 16:06:37] INFO: GET /api/paintings/6b298a0eb66e69e12acc96d4 [36m304[39m 166ms {"meta":{}}
+[2026-12-27 16:06:41] INFO: Fetching all categories
+[2026-12-27 16:06:41] INFO: Fetching paintings {}
+[2026-12-27 16:06:41] INFO: Categories fetched successfully {"count":22}
+[2026-12-27 16:06:41] INFO: GET /api/categories [36m304[39m 39ms {"meta":{}}
+[2026-12-27 16:06:41] INFO: Fetching all categories
+[2026-12-27 16:06:42] INFO: Categories fetched successfully {"count":22}
+[2026-12-27 16:06:42] INFO: GET /api/categories [36m304[39m 46ms {"meta":{}}
+[2026-12-27 16:06:42] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:42] INFO: GET /api/paintings? [36m304[39m 392ms {"meta":{}}
+[2026-12-27 16:06:42] INFO: Fetching paintings {}
+[2026-12-27 16:06:42] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:42] INFO: GET /api/paintings? [36m304[39m 319ms {"meta":{}}
+[2026-12-27 16:06:42] INFO: Fetching paintings {}
+[2026-12-27 16:06:42] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:42] INFO: GET /api/paintings? [36m304[39m 279ms {"meta":{}}
+[2026-12-27 16:06:42] INFO: Fetching paintings {}
+[2026-12-27 16:06:43] INFO: Paintings fetched successfully {"count":60}
+[2026-12-27 16:06:43] INFO: GET /api/paintings? [36m304[39m 209ms {"meta":{}}
+[2026-12-27 16:06:48] INFO: POST /api/users/logout [32m200[39m 1ms {"meta":{}}

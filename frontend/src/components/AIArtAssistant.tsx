@@ -12,10 +12,11 @@ import {
     AlertIcon,
     Badge,
     SimpleGrid,
+    Textarea,
 } from "@chakra-ui/react";
 import { useState } from "react";
 import { askAI } from "../api/aiApi";
-import type { AIPromptId } from "../api/aiApi";
+import type { AIPromptId, AIRequest } from "../api/aiApi";
 
 interface AIArtAssistantProps {
     paintingId: string;
@@ -53,23 +54,29 @@ const prompts: {
     },
 ];
 
+const MAX_QUESTION_LENGTH = 500;
+
 export default function AIArtAssistant({
     paintingId,
 }: AIArtAssistantProps) {
     const [answer, setAnswer] = useState("");
     const [selectedPrompt, setSelectedPrompt] =
-        useState<AIPromptId | null>(null);
+        useState<AIPromptId | "custom" | null>(null);
+    const [customQuestion, setCustomQuestion] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const handleAskAI = async (promptId: AIPromptId) => {
-        setSelectedPrompt(promptId);
+    const handleAskAI = async (
+        request: AIRequest,
+        selection: AIPromptId | "custom"
+    ) => {
+        setSelectedPrompt(selection);
         setLoading(true);
         setError("");
         setAnswer("");
 
         try {
-            const result = await askAI(paintingId, promptId);
+            const result = await askAI(paintingId, request);
             setAnswer(result);
         } catch (err) {
             setError(
@@ -82,6 +89,19 @@ export default function AIArtAssistant({
         }
     };
 
+    const handleCustomQuestion = () => {
+        const question = customQuestion.trim();
+
+        if (!question || loading) return;
+
+        handleAskAI({ question }, "custom");
+    };
+
+    const selectedPromptLabel =
+        selectedPrompt === "custom"
+            ? "Your question"
+            : prompts.find((prompt) => prompt.id === selectedPrompt)?.label;
+
     return (
         <Box
             mt={14}
@@ -93,7 +113,6 @@ export default function AIArtAssistant({
             borderRadius="3xl"
             boxShadow="0 12px 40px rgba(109, 40, 217, 0.07)"
         >
-            {/* Decorative background */}
             <Box
                 position="absolute"
                 top="-100px"
@@ -113,7 +132,6 @@ export default function AIArtAssistant({
                 p={{ base: 5, md: 8 }}
                 position="relative"
             >
-                {/* Header */}
                 <Flex
                     justify="space-between"
                     align={{ base: "start", md: "center" }}
@@ -161,7 +179,6 @@ export default function AIArtAssistant({
                     </Badge>
                 </Flex>
 
-                {/* Prompt selection */}
                 <Box>
                     <Text
                         fontSize="sm"
@@ -191,11 +208,7 @@ export default function AIArtAssistant({
                                             ? "purple.400"
                                             : "gray.200"
                                     }
-                                    bg={
-                                        isSelected
-                                            ? "purple.50"
-                                            : "white"
-                                    }
+                                    bg={isSelected ? "purple.50" : "white"}
                                     justifyContent="flex-start"
                                     textAlign="left"
                                     whiteSpace="normal"
@@ -212,7 +225,10 @@ export default function AIArtAssistant({
                                     transition="all 0.2s ease"
                                     isDisabled={loading}
                                     onClick={() =>
-                                        handleAskAI(prompt.id)
+                                        handleAskAI(
+                                            { promptId: prompt.id },
+                                            prompt.id
+                                        )
                                     }
                                 >
                                     <HStack
@@ -271,7 +287,77 @@ export default function AIArtAssistant({
                     </SimpleGrid>
                 </Box>
 
-                {/* Loading */}
+                <Box>
+                    <Flex align="center" gap={2} mb={3}>
+                        <Box
+                            w="28px"
+                            h="28px"
+                            borderRadius="lg"
+                            bg="purple.100"
+                            color="purple.600"
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="center"
+                        >
+                            ✎
+                        </Box>
+                        <Text
+                            fontSize="sm"
+                            fontWeight="600"
+                            color="gray.700"
+                        >
+                            Have your own question?
+                        </Text>
+                    </Flex>
+
+                    <Textarea
+                        value={customQuestion}
+                        onChange={(event) =>
+                            setCustomQuestion(
+                                event.target.value.slice(
+                                    0,
+                                    MAX_QUESTION_LENGTH
+                                )
+                            )
+                        }
+                        placeholder="Ask anything about this painting..."
+                        minH="110px"
+                        resize="vertical"
+                        borderColor="purple.100"
+                        borderRadius="xl"
+                        _hover={{ borderColor: "purple.300" }}
+                        _focus={{
+                            borderColor: "purple.400",
+                            boxShadow: "0 0 0 1px var(--chakra-colors-purple-400)",
+                        }}
+                        isDisabled={loading}
+                    />
+
+                    <Flex
+                        justify="space-between"
+                        align="center"
+                        mt={2}
+                        gap={3}
+                    >
+                        <Text fontSize="xs" color="gray.400">
+                            {customQuestion.length}/{MAX_QUESTION_LENGTH} characters
+                        </Text>
+
+                        <Button
+                            colorScheme="purple"
+                            borderRadius="lg"
+                            size="md"
+                            px={5}
+                            isDisabled={!customQuestion.trim() || loading}
+                            isLoading={loading && selectedPrompt === "custom"}
+                            loadingText="Thinking..."
+                            onClick={handleCustomQuestion}
+                        >
+                            Ask AI
+                        </Button>
+                    </Flex>
+                </Box>
+
                 {loading && (
                     <Flex
                         align="center"
@@ -282,10 +368,7 @@ export default function AIArtAssistant({
                         border="1px solid"
                         borderColor="purple.100"
                     >
-                        <Spinner
-                            color="purple.600"
-                            size="sm"
-                        />
+                        <Spinner color="purple.600" size="sm" />
                         <Box>
                             <Text
                                 fontWeight="600"
@@ -301,7 +384,6 @@ export default function AIArtAssistant({
                     </Flex>
                 )}
 
-                {/* Error */}
                 {error && (
                     <Alert
                         status="error"
@@ -313,7 +395,6 @@ export default function AIArtAssistant({
                     </Alert>
                 )}
 
-                {/* AI response */}
                 {answer && !loading && (
                     <Box
                         borderRadius="2xl"
@@ -356,12 +437,7 @@ export default function AIArtAssistant({
                                         fontSize="xs"
                                         color="purple.600"
                                     >
-                                        {
-                                            prompts.find(
-                                                (p) =>
-                                                    p.id === selectedPrompt
-                                            )?.label
-                                        }
+                                        {selectedPromptLabel}
                                     </Text>
                                 </Box>
                             </HStack>

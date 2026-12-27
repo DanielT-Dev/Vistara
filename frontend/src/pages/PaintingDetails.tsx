@@ -43,6 +43,7 @@ import {
 import type { Interpretation } from "../api/interpretationApi";
 import { useAppSelector } from "../hooks/useAppDispatch";
 import AIArtAssistant from "../components/AIArtAssistant";
+import { analyzeInterpretation } from "../api/aiApi";
 
 const MotionBox = motion.create(Box);
 const INTERPRETATIONS_PER_PAGE = 4;
@@ -86,6 +87,10 @@ export default function PaintingDetails() {
     const [interpretationsLoading, setInterpretationsLoading] = useState(true);
     const [interpretationSubmitting, setInterpretationSubmitting] = useState(false);
     const [interpretationError, setInterpretationError] = useState("");
+
+    const [interpretationAnalysis, setInterpretationAnalysis] = useState("");
+    const [analysisLoading, setAnalysisLoading] = useState(false);
+    const [analysisError, setAnalysisError] = useState("");
 
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -209,6 +214,35 @@ export default function PaintingDetails() {
             );
         } finally {
             setInterpretationSubmitting(false);
+            setInterpretationAnalysis("");
+            setAnalysisError("");
+        }
+    };
+
+    const handleAnalyzeInterpretation = async () => {
+        if (!id || !interpretation.trim() || !isAuthenticated) return;
+
+        setAnalysisLoading(true);
+        setAnalysisError("");
+        setInterpretationAnalysis("");
+
+        try {
+            const result = await analyzeInterpretation(
+                id,
+                interpretation.trim()
+            );
+
+            setInterpretationAnalysis(result);
+        } catch (error) {
+            console.error("Failed to analyze interpretation:", error);
+
+            setAnalysisError(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to analyze interpretation."
+            );
+        } finally {
+            setAnalysisLoading(false);
         }
     };
 
@@ -546,9 +580,11 @@ export default function PaintingDetails() {
 
                                     <Textarea
                                         value={interpretation}
-                                        onChange={(e) =>
-                                            setInterpretation(e.target.value)
-                                        }
+                                        onChange={(e) => {
+                                            setInterpretation(e.target.value);
+                                            setInterpretationAnalysis("");
+                                            setAnalysisError("");
+                                        }}
                                         placeholder="I think this painting represents..."
                                         minH="120px"
                                         maxLength={1000}
@@ -571,21 +607,42 @@ export default function PaintingDetails() {
                                         {interpretation.length}/1000
                                     </Text>
 
+
                                     <Flex
-                                        justify="flex-end"
+                                        justify="space-between"
+                                        align={{ base: "stretch", sm: "center" }}
                                         mt={3}
+                                        gap={3}
+                                        flexWrap="wrap"
                                     >
+                                        <Button
+                                            variant="outline"
+                                            colorScheme="purple"
+                                            borderRadius="full"
+                                            px={5}
+                                            isDisabled={
+                                                !interpretation.trim() ||
+                                                interpretationSubmitting ||
+                                                analysisLoading ||
+                                                interpretation.length > 1000
+                                            }
+                                            isLoading={analysisLoading}
+                                            loadingText="Analyzing..."
+                                            onClick={handleAnalyzeInterpretation}
+                                        >
+                                            ✦ Analyze with AI
+                                        </Button>
+
                                         <Button
                                             bg="gray.900"
                                             color="white"
                                             borderRadius="full"
                                             px={6}
-                                            _hover={{
-                                                bg: "gray.700",
-                                            }}
+                                            _hover={{ bg: "gray.700" }}
                                             isDisabled={
                                                 !interpretation.trim() ||
                                                 interpretationSubmitting ||
+                                                analysisLoading ||
                                                 interpretation.length > 1000
                                             }
                                             isLoading={interpretationSubmitting}
@@ -594,6 +651,71 @@ export default function PaintingDetails() {
                                             Share interpretation →
                                         </Button>
                                     </Flex>
+
+                                    {analysisError && (
+                                        <Text color="red.500" fontSize="sm" mt={3}>
+                                            {analysisError}
+                                        </Text>
+                                    )}
+
+                                    {interpretationAnalysis && (
+                                        <Box
+                                            mt={5}
+                                            border="1px solid"
+                                            borderColor="purple.100"
+                                            borderRadius="xl"
+                                            overflow="hidden"
+                                            boxShadow="sm"
+                                        >
+                                            <Flex
+                                                bg="purple.50"
+                                                px={5}
+                                                py={4}
+                                                align="center"
+                                                gap={3}
+                                            >
+                                                <Text color="purple.600" fontSize="xl">
+                                                    ✦
+                                                </Text>
+
+                                                <Box>
+                                                    <Text
+                                                        fontWeight="700"
+                                                        color="purple.900"
+                                                        fontSize="sm"
+                                                    >
+                                                        AI Interpretation Feedback
+                                                    </Text>
+
+                                                    <Text color="purple.600" fontSize="xs">
+                                                        Insights to help develop your interpretation.
+                                                    </Text>
+                                                </Box>
+                                            </Flex>
+
+                                            <Box p={{ base: 4, md: 5 }}>
+                                                <Text
+                                                    color="gray.700"
+                                                    fontSize="sm"
+                                                    lineHeight="1.9"
+                                                    whiteSpace="pre-wrap"
+                                                >
+                                                    {interpretationAnalysis}
+                                                </Text>
+
+                                                <Text
+                                                    color="gray.400"
+                                                    fontSize="xs"
+                                                    fontStyle="italic"
+                                                    textAlign="right"
+                                                    mt={4}
+                                                >
+                                                    AI-generated feedback · Your interpretation remains your own.
+                                                </Text>
+                                            </Box>
+                                        </Box>
+                                    )}
+
                                 </Box>
                             )}
 
