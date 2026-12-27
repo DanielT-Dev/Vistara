@@ -42,16 +42,10 @@ import {
 } from "../api/interpretationApi";
 import type { Interpretation } from "../api/interpretationApi";
 import { useAppSelector } from "../hooks/useAppDispatch";
+import AIArtAssistant from "../components/AIArtAssistant";
 
 const MotionBox = motion.create(Box);
 const INTERPRETATIONS_PER_PAGE = 4;
-
-const suggestedPrompts = [
-    "Describe this painting",
-    "Explain its artistic style",
-    "What should I notice?",
-    "Tell me about its symbolism",
-];
 
 const avatarColors = [
     { bg: "#E11D48", color: "#FFFFFF" },
@@ -85,9 +79,6 @@ export default function PaintingDetails() {
 
     const [painting, setPainting] = useState<any>(null);
     const [loading, setLoading] = useState(true);
-
-    const [question, setQuestion] = useState("");
-    const [aiMessage, setAiMessage] = useState("");
 
     const [showInterpretations, setShowInterpretations] = useState(true);
     const [interpretation, setInterpretation] = useState("");
@@ -191,19 +182,6 @@ export default function PaintingDetails() {
             cancelled = true;
         };
     }, [id]);
-
-    const handlePromptClick = (prompt: string) => {
-        setQuestion(prompt);
-        setAiMessage("");
-    };
-
-    const handleAskAI = () => {
-        if (!question.trim()) return;
-
-        setAiMessage(
-            "The AI Art Assistant is coming soon. You'll be able to explore this painting and ask questions about it here."
-        );
-    };
 
     // SUBMIT COMMUNITY INTERPRETATION
     const handleSubmitInterpretation = async () => {
@@ -429,208 +407,7 @@ export default function PaintingDetails() {
                 </VStack>
 
                 {/* AI ART ASSISTANT */}
-                <MotionBox
-                    mt={14}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <Box
-                        position="relative"
-                        overflow="hidden"
-                        borderRadius="2xl"
-                        bg="white"
-                        border="1px solid"
-                        borderColor="purple.100"
-                        boxShadow="lg"
-                        p={{ base: 5, md: 8 }}
-                    >
-                        <Box
-                            position="absolute"
-                            top="-100px"
-                            right="-80px"
-                            w="260px"
-                            h="260px"
-                            borderRadius="full"
-                            bg="purple.50"
-                            filter="blur(50px)"
-                            pointerEvents="none"
-                        />
-
-                        <VStack
-                            align="stretch"
-                            spacing={6}
-                            position="relative"
-                        >
-                            <Flex
-                                align={{ base: "start", md: "center" }}
-                                justify="space-between"
-                                gap={4}
-                                flexWrap="wrap"
-                            >
-                                <HStack spacing={3}>
-                                    <Flex
-                                        w="46px"
-                                        h="46px"
-                                        borderRadius="xl"
-                                        bg="purple.100"
-                                        color="purple.600"
-                                        align="center"
-                                        justify="center"
-                                        fontSize="2xl"
-                                    >
-                                        ✦
-                                    </Flex>
-
-                                    <Box>
-                                        <Heading fontSize="xl">
-                                            AI Art Assistant
-                                        </Heading>
-                                        <Text
-                                            fontSize="sm"
-                                            color="gray.500"
-                                            mt={1}
-                                        >
-                                            Discover more about this artwork
-                                        </Text>
-                                    </Box>
-                                </HStack>
-
-                                <Box
-                                    px={3}
-                                    py={1}
-                                    borderRadius="full"
-                                    bg="purple.50"
-                                    color="purple.600"
-                                    fontSize="xs"
-                                    fontWeight="600"
-                                >
-                                    COMING SOON
-                                </Box>
-                            </Flex>
-
-                            <Text
-                                color="gray.600"
-                                lineHeight="1.7"
-                                maxW="750px"
-                            >
-                                Curious about the story behind this painting?
-                                Explore its artistic style, symbolism, historical
-                                context, or simply ask anything that comes to mind.
-                            </Text>
-
-                            <Box>
-                                <Text
-                                    fontSize="sm"
-                                    fontWeight="600"
-                                    color="gray.700"
-                                    mb={3}
-                                >
-                                    Start exploring
-                                </Text>
-
-                                <Flex gap={2} wrap="wrap">
-                                    {suggestedPrompts.map((prompt) => (
-                                        <Button
-                                            key={prompt}
-                                            size="sm"
-                                            variant="outline"
-                                            borderRadius="full"
-                                            borderColor="purple.200"
-                                            color="purple.700"
-                                            bg="white"
-                                            fontWeight="500"
-                                            _hover={{
-                                                bg: "purple.50",
-                                                borderColor: "purple.400",
-                                            }}
-                                            onClick={() =>
-                                                handlePromptClick(prompt)
-                                            }
-                                        >
-                                            {prompt}
-                                        </Button>
-                                    ))}
-                                </Flex>
-                            </Box>
-
-                            <Box>
-                                <Textarea
-                                    value={question}
-                                    onChange={(e) => {
-                                        setQuestion(e.target.value);
-                                        setAiMessage("");
-                                    }}
-                                    placeholder="Ask a question about this painting..."
-                                    resize="vertical"
-                                    minH="110px"
-                                    bg="gray.50"
-                                    borderColor="gray.200"
-                                    borderRadius="xl"
-                                    _hover={{
-                                        borderColor: "purple.300",
-                                    }}
-                                    _focus={{
-                                        borderColor: "purple.400",
-                                        bg: "white",
-                                    }}
-                                />
-
-                                <Flex
-                                    justify="space-between"
-                                    align="center"
-                                    mt={3}
-                                    gap={3}
-                                    flexWrap="wrap"
-                                >
-                                    <Text
-                                        fontSize="xs"
-                                        color="gray.400"
-                                    >
-                                        AI-powered artwork exploration
-                                    </Text>
-
-                                    <Button
-                                        colorScheme="purple"
-                                        borderRadius="full"
-                                        px={6}
-                                        onClick={handleAskAI}
-                                        isDisabled={!question.trim()}
-                                    >
-                                        Ask AI →
-                                    </Button>
-                                </Flex>
-                            </Box>
-
-                            {aiMessage && (
-                                <Box
-                                    p={4}
-                                    bg="purple.50"
-                                    borderRadius="xl"
-                                    border="1px solid"
-                                    borderColor="purple.100"
-                                >
-                                    <Text
-                                        fontWeight="600"
-                                        fontSize="sm"
-                                        color="purple.700"
-                                        mb={2}
-                                    >
-                                        AI Art Assistant
-                                    </Text>
-                                    <Text
-                                        fontSize="sm"
-                                        color="gray.700"
-                                        lineHeight="1.7"
-                                    >
-                                        {aiMessage}
-                                    </Text>
-                                </Box>
-                            )}
-                        </VStack>
-                    </Box>
-                </MotionBox>
+                <AIArtAssistant paintingId={id!} />
 
                 {/* RELATED WORKS */}
                 <Box mt={16}>
